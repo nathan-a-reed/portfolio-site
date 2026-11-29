@@ -10,6 +10,7 @@ tokens/color-scheme.css  Color mode rules
 theme/              Theme options and the blocking script that applies a saved theme
 base/               Reset, typography defaults, focus styles, motion
 layout/             Container, Stack, Cluster, Grid, Section, Prose
+components/         Buttons, links, cards, tags, diagrams, theme control, and more
 styles.ts           Stylesheet entry, imported once by the root layout
 index.ts            Public exports
 ```
@@ -46,3 +47,26 @@ See [ADR 0002](../../docs/adr/0002-theming-model.md). `<html>` takes `data-mode`
 `gap` takes a space token name (`none`, `3xs` to `4xl`). Every component accepts `as` for the element and passes other attributes through.
 
 `Section tone="inverse"` sets `color-scheme: dark` inside the band, so nested text, links, and buttons use their dark-mode colors.
+
+## Components
+
+| Component | Use | Key props |
+|---|---|---|
+| `Button` | Actions and calls to action; a link when `href` is set | `variant`: `primary`, `secondary`, `ghost`; `size`; `icon`, `iconPosition` |
+| `Link` | Inline and standalone links | `variant`: `default`, `arrow`, `quiet`; `external` |
+| `Card` | Bordered content block | `padding`, `tone`, `as` |
+| `Tag` | Labels and technologies | `variant`: `outline`, `soft`, `solid`, `code` |
+| `StatusBadge` | Project status; shape and text, not color alone | `status`: `planning`, `in-progress`, `live` |
+| `SectionHeader` | Eyebrow, title, and description for a section | `title`, `eyebrow`, `description`, `level`, `id`, `size`; `actions` slot |
+| `Icon` | Stroke icons from `components/icons.ts` | `name`, `size`, `label` (omit for decorative) |
+| `Callout` | Notes and notices | `icon`, `title`, `tone` |
+| `Timeline`, `TimelineItem` | Roles and dates | `period`, `title`, `subtitle`, `headingLevel` |
+| `StatList` | Key figures | `items`: `{ value, label }[]` |
+| `Figure` | Framed figure with caption | `caption`, `variant` |
+| `DiagramNode`, `DiagramConnector` | Static architecture diagrams | `title`, `detail`, `step`, `emphasis`; `direction`, `label` |
+| `ThemeControl` | Color mode and palette menu | `id` |
+| `SkipLink`, `VisuallyHidden` | Accessibility helpers | `target` |
+
+`ThemeControl` is a `<theme-control>` custom element with a native popover and radio groups. It stays hidden until its script runs, since it cannot work without JavaScript. Its logic is in `theme/theme-preference.ts`, with unit tests; `tests/e2e/theme-control.spec.ts` covers it in the browser.
+
+`data-mode` and `data-palette` work on any element, so a block can preview another palette or mode.
