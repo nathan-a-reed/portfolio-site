@@ -57,10 +57,10 @@ Issue types: Epic, Story, Task, Bug, Subtask
 ```
 src/pages/          Routes
 src/design-system/  Tokens, themes, fonts, base styles, components (see its README)
-src/components/     Site-specific components (planned)
-src/layouts/        Page layouts (planned)
+src/components/     Site chrome: SiteHeader, SiteFooter, SeoHead
+src/layouts/        BaseLayout (head, header, footer), PageLayout, CaseStudyLayout
 src/content/        Content collections: projects (Markdown) and experience (YAML)
-src/config/site.ts  Site profile: name, headline, email, links, key figures, capabilities
+src/config/         Site profile (`site.ts`) and navigation
 src/lib/            Formatting and sorting helpers
 public/             Files served as-is
 ```
@@ -69,7 +69,9 @@ Theming: `data-mode` and `data-palette` on `<html>`, palettes written with `ligh
 
 Import aliases: `@design-system/*`, `@components/*`, `@layouts/*`, `@content/*`.
 
-`SITE_ENV` (`development` default, `test`, `prod`; declared with `astro:env`) selects the deployment. `/styleguide` is built for every environment except `prod`.
+`SITE_ENV` (`development` default, `test`, `prod`; declared with `astro:env`) selects the deployment. `/styleguide` is built for every environment except `prod`, and `robots.txt` disallows crawling outside `prod`.
+
+Every page uses `BaseLayout` (or a layout built on it), which sets the title, description, canonical URL, Open Graph tags, and `Person` JSON-LD ([ADR 0004](docs/adr/0004-sitemap-and-search-metadata.md)). The build may contain no inline scripts other than JSON-LD, no `<style>` elements, and no `style` attributes; `tests/e2e/static-output.spec.ts` enforces this.
 
 Tests: unit tests sit beside the code (`*.test.ts`); browser tests are in `tests/e2e/`. `@playwright/test` is pinned to the version whose Chromium is preinstalled in the cloud development environment.
 

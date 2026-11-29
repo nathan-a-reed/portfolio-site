@@ -15,7 +15,9 @@ A static site built with [Astro](https://astro.build) and TypeScript. Pages ship
 ```
 src/pages/          Routes
 src/content/        Projects (Markdown) and experience (YAML), validated by schemas
-src/config/site.ts  Site profile shared by every page
+src/config/         Site profile and navigation shared by every page
+src/layouts/        Page shells: head metadata, header, footer
+src/components/     Site header, footer, and SEO head
 src/design-system/  Tokens, themes, fonts, and components (see its README)
 public/             Files served as-is
 tests/e2e/          Playwright browser tests
@@ -27,6 +29,7 @@ docs/standards/     Synced from engineering-standards
 
 - **Decisions are recorded as ADRs** in [`docs/adr/`](docs/adr), starting with [0001](docs/adr/0001-record-architecture-decisions.md).
 - **Every component is checked in all six themes** ([ADR 0003](docs/adr/0003-browser-accessibility-and-visual-tests.md)): the `/styleguide` page, built outside prod, is scanned with axe and compared with reference screenshots.
+- **Search metadata comes from one component and the sitemap from `@astrojs/sitemap`** ([ADR 0004](docs/adr/0004-sitemap-and-search-metadata.md)). `robots.txt` disallows crawling everywhere except prod.
 - **Color mode and palette are independent settings** ([ADR 0002](docs/adr/0002-theming-model.md)). Palettes are written once with `light-dark()`, and a saved choice is applied before first paint by a blocking external script, so the CSP needs no inline scripts.
 
 ## Adding content
