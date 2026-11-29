@@ -23,7 +23,12 @@ const { project, previous, next } = Astro.props;
 const { data } = project;
 const { Content, headings } = await render(project);
 
-const statusLabels = { planning: 'Planning', 'in-progress': 'In progress', live: 'Live' } as const;
+const statusLabels = {
+  planning: 'Planning',
+  'in-progress': 'In progress',
+  live: 'Live',
+  complete: 'Complete',
+} as const;
 const facts = [
   ...(data.kind === 'work'
     ? [

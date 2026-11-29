@@ -1,6 +1,6 @@
 import { z } from 'astro/zod';
 
-export const projectStatuses = ['planning', 'in-progress', 'live'] as const;
+export const projectStatuses = ['planning', 'in-progress', 'live', 'complete'] as const;
 
 /** Areas group projects on the work page. Labels are in `src/lib/projects.ts`. */
 export const projectAreas = ['ai', 'cloud', 'security', 'data', 'hardware'] as const;
