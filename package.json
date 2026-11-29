@@ -15,7 +15,7 @@
     "check": "astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "eslint .",
+    "lint": "astro sync && eslint .",
     "test": "vitest run"
   },
   "dependencies": {
