@@ -33,19 +33,38 @@ Issue types: Epic, Story, Task, Bug, Subtask
 
 ## Tech stack
 
-Planned; confirmed when the site is scaffolded:
-
-- Site: Astro with TypeScript, static output
-- Infrastructure: AWS CDK in TypeScript, strict mode; S3 behind CloudFront
-- CI/CD: GitHub Actions with OIDC
+- Site: Astro 7 with TypeScript (`astro/tsconfigs/strictest`), static output; Node.js 24
+- Quality: ESLint (`typescript-eslint` strict type-checked, `eslint-plugin-astro` with `jsx-a11y`), Prettier
+- Infrastructure (planned): AWS CDK in TypeScript, strict mode; S3 behind CloudFront
+- CI/CD: GitHub Actions; deploys through OIDC (planned)
 
 ## Commands
 
-None yet. Commands are added with the site scaffold.
+| Command | Does |
+|---|---|
+| `npm ci` | Install from the lockfile |
+| `npm run dev` | Dev server at `http://localhost:4321` |
+| `npm run build` | Static build into `dist/` |
+| `npm run check` | `astro check` type checking |
+| `npm run lint` | ESLint |
+| `npm run format` / `npm run format:check` | Prettier |
 
 ## Architecture
 
-The layout is created with the scaffold.
+```
+src/pages/          Routes
+src/design-system/  Tokens, base styles, components (planned)
+src/components/     Site-specific components (planned)
+src/layouts/        Page layouts (planned)
+src/content/        Content collections (planned)
+public/             Files served as-is
+```
+
+Import aliases: `@design-system/*`, `@components/*`, `@layouts/*`, `@content/*`.
+
+Pages build as `<page>.html` (`build.format: 'file'`) with `trailingSlash: 'never'`.
+
+`eslint-plugin-jsx-a11y` declares ESLint 9 as its peer; an npm `overrides` entry lets it install with ESLint 10, which `eslint-plugin-astro` requires. Remove the override once `jsx-a11y` supports ESLint 10.
 
 Rules:
 
@@ -71,7 +90,7 @@ None yet. Variables will be documented in `.env.example`. Never commit `.env`.
 
 ## Pull requests
 
-- Required CI checks: `PR hygiene / PR hygiene`; build and test checks are added with the scaffold
+- Required CI checks: `PR hygiene / PR hygiene`, `CI / Quality`, `CI / Build`
 - Merge strategy: squash merge
 
 ## Confluence page map

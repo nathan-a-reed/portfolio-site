@@ -1,0 +1,8 @@
+package-lock.json
+dist/
+.astro/
+# Markdown keeps the compact table style used in engineering-standards
+*.md
+# Copied from engineering-standards
+.claude/
+.github/workflows/pr-hygiene.yml
