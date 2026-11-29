@@ -1,0 +1,22 @@
+/* Evergreen: Cool, green-tinted neutrals with a teal accent. Each value is light-dark(<light>, <dark>). */
+:root[data-palette='evergreen'] {
+  --color-bg: light-dark(oklch(98.1% 0.004 160), oklch(17.5% 0.01 190));
+  --color-surface: light-dark(oklch(100% 0 0), oklch(21.5% 0.012 190));
+  --color-surface-sunken: light-dark(oklch(95.4% 0.006 160), oklch(15% 0.008 190));
+  --color-border: light-dark(oklch(90.5% 0.008 160), oklch(29% 0.014 185));
+  --color-border-strong: light-dark(oklch(83% 0.01 160), oklch(38% 0.016 185));
+  --color-text: light-dark(oklch(20% 0.012 180), oklch(95% 0.006 170));
+  --color-text-muted: light-dark(oklch(45% 0.015 180), oklch(74% 0.014 175));
+  --color-accent: light-dark(oklch(48% 0.09 178), oklch(76% 0.11 172));
+  --color-accent-hover: light-dark(oklch(42% 0.085 178), oklch(82% 0.095 172));
+  --color-on-accent: light-dark(oklch(100% 0 0), oklch(18% 0.03 180));
+  --color-accent-soft: light-dark(oklch(95% 0.025 175), oklch(29% 0.045 180));
+  --color-accent-text: light-dark(oklch(46% 0.085 178), oklch(80% 0.1 172));
+  --color-focus: light-dark(oklch(48% 0.09 178), oklch(76% 0.11 172));
+  --color-inverse-surface: light-dark(oklch(22% 0.02 180), oklch(27% 0.03 180));
+  --color-inverse-text: light-dark(oklch(97% 0.004 160), oklch(96% 0.005 170));
+  --color-inverse-text-muted: light-dark(oklch(82% 0.012 170), oklch(80% 0.014 175));
+  --color-warning-text: light-dark(oklch(48% 0.11 65), oklch(82% 0.11 80));
+  --color-warning-soft: light-dark(oklch(95% 0.04 80), oklch(30% 0.05 70));
+  --color-pattern: var(--color-border);
+}
