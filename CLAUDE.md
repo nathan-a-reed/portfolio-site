@@ -47,18 +47,21 @@ Issue types: Epic, Story, Task, Bug, Subtask
 | `npm run build` | Static build into `dist/` |
 | `npm run check` | `astro check` type checking |
 | `npm run lint` | ESLint |
+| `npm test` | Vitest unit tests |
 | `npm run format` / `npm run format:check` | Prettier |
 
 ## Architecture
 
 ```
 src/pages/          Routes
-src/design-system/  Tokens, base styles, components (planned)
+src/design-system/  Tokens, themes, fonts, base styles, components (see its README)
 src/components/     Site-specific components (planned)
 src/layouts/        Page layouts (planned)
 src/content/        Content collections (planned)
 public/             Files served as-is
 ```
+
+Theming: `data-mode` and `data-palette` on `<html>`, palettes written with `light-dark()`, saved preference applied by the blocking `theme-init.js`. See `docs/adr/0002-theming-model.md`.
 
 Import aliases: `@design-system/*`, `@components/*`, `@layouts/*`, `@content/*`.
 
@@ -90,7 +93,7 @@ None yet. Variables will be documented in `.env.example`. Never commit `.env`.
 
 ## Pull requests
 
-- Required CI checks: `PR hygiene / PR hygiene`, `CI / Quality`, `CI / Build`
+- Required CI checks: `PR hygiene / PR hygiene`, `CI / Quality`, `CI / Tests`, `CI / Build`
 - Merge strategy: squash merge
 
 ## Confluence page map
@@ -109,4 +112,4 @@ When asked for a Confluence update, these are the pages to change:
 
 ## Overrides of standards
 
-None.
+- `docs/standards/frontend.md` says light and dark follow `prefers-color-scheme`. Here, `prefers-color-scheme` is the default and visitors can override it with a saved choice ([ADR 0002](docs/adr/0002-theming-model.md)).
