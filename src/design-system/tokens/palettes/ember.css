@@ -1,5 +1,5 @@
 /* Ember: Warm neutrals with a copper accent. Each value is light-dark(<light>, <dark>). */
-:root[data-palette='ember'] {
+[data-palette='ember'] {
   --color-bg: light-dark(oklch(97.9% 0.006 75), oklch(18% 0.01 50));
   --color-surface: light-dark(oklch(99.5% 0.003 75), oklch(22% 0.012 50));
   --color-surface-sunken: light-dark(oklch(95.2% 0.01 70), oklch(15.5% 0.008 50));

@@ -48,6 +48,7 @@ Issue types: Epic, Story, Task, Bug, Subtask
 | `npm run check` | `astro check` type checking |
 | `npm run lint` | ESLint |
 | `npm test` | Vitest unit tests |
+| `npm run test:e2e` | Playwright tests against the built site (run `npm run build` first); set `BASE_URL` to test a deployed site |
 | `npm run format` / `npm run format:check` | Prettier |
 
 ## Architecture
@@ -64,6 +65,8 @@ public/             Files served as-is
 Theming: `data-mode` and `data-palette` on `<html>`, palettes written with `light-dark()`, saved preference applied by the blocking `theme-init.js`. See `docs/adr/0002-theming-model.md`.
 
 Import aliases: `@design-system/*`, `@components/*`, `@layouts/*`, `@content/*`.
+
+Tests: unit tests sit beside the code (`*.test.ts`); browser tests are in `tests/e2e/`. `@playwright/test` is pinned to the version whose Chromium is preinstalled in the cloud development environment.
 
 Pages build as `<page>.html` (`build.format: 'file'`) with `trailingSlash: 'never'`.
 
@@ -93,7 +96,7 @@ None yet. Variables will be documented in `.env.example`. Never commit `.env`.
 
 ## Pull requests
 
-- Required CI checks: `PR hygiene / PR hygiene`, `CI / Quality`, `CI / Tests`, `CI / Build`
+- Required CI checks: `PR hygiene / PR hygiene`, `CI / Quality`, `CI / Tests`, `CI / Build`, `CI / End-to-end`
 - Merge strategy: squash merge
 
 ## Confluence page map

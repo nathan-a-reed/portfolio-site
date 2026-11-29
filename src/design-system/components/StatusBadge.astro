@@ -1,0 +1,54 @@
+---
+interface Props {
+  status: 'planning' | 'in-progress' | 'live';
+}
+
+const labels: Record<Props['status'], string> = {
+  planning: 'Planning',
+  'in-progress': 'In progress',
+  live: 'Live',
+};
+
+// Named `state` because a bare `status` in the template resolves to the deprecated `window.status`.
+const { status: state } = Astro.props;
+---
+
+<span class="status" data-status={state}>
+  <span class="marker" aria-hidden="true"></span>
+  {labels[state]}
+</span>
+
+<style>
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+  }
+
+  /* The marker's shape differs per status, so color is not the only signal. */
+  .marker {
+    width: var(--space-xs);
+    height: var(--space-xs);
+    border: var(--border-width-strong) solid currentColor;
+    border-radius: var(--radius-full);
+  }
+
+  [data-status='in-progress'] {
+    color: var(--color-warning-text);
+  }
+
+  [data-status='in-progress'] .marker {
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  }
+
+  [data-status='live'] {
+    color: var(--color-accent-text);
+  }
+
+  [data-status='live'] .marker {
+    background-color: currentColor;
+  }
+</style>

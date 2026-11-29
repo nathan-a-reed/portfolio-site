@@ -1,7 +1,15 @@
 ---
 import '@design-system/styles';
 import themeInitUrl from '@design-system/theme/theme-init.js?url&no-inline';
-import { Cluster, Container, Grid, Prose, Section, Stack } from '@design-system/index';
+import {
+  Cluster,
+  Container,
+  Grid,
+  Prose,
+  Section,
+  Stack,
+  ThemeControl,
+} from '@design-system/index';
 
 const title = 'Nathan Reed';
 ---
@@ -16,6 +24,13 @@ const title = 'Nathan Reed';
     <title>{title}</title>
   </head>
   <body>
+    <header>
+      <Container>
+        <Cluster justify="end">
+          <ThemeControl />
+        </Cluster>
+      </Container>
+    </header>
     <main>
       <Section tone="pattern" divider="bottom">
         <Stack gap="lg">

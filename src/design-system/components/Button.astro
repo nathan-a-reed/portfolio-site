@@ -1,0 +1,111 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+type Props = Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type'> & {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'md' | 'lg';
+  /** Renders a link when set, otherwise a button. */
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  icon?: IconName;
+  iconPosition?: 'start' | 'end';
+};
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  icon,
+  iconPosition = 'end',
+  class: className,
+  ...attributes
+} = Astro.props;
+
+const Tag = href ? 'a' : 'button';
+const elementAttributes = href ? { href } : { type };
+---
+
+<Tag
+  class:list={['button', className]}
+  data-variant={variant}
+  data-size={size}
+  {...elementAttributes}
+  {...attributes}
+>
+  {icon && iconPosition === 'start' && <Icon name={icon} size="sm" />}
+  <span>
+    <slot />
+  </span>
+  {icon && iconPosition === 'end' && <Icon name={icon} size="sm" class="trailing-icon" />}
+</Tag>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: var(--target-size);
+    padding-inline: var(--space-lg);
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-snug);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  [data-size='lg'] {
+    min-height: calc(var(--target-size) + var(--space-2xs));
+    padding-inline: var(--space-xl);
+    font-size: var(--font-size-md);
+  }
+
+  [data-variant='primary'] {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  [data-variant='primary']:hover {
+    background-color: var(--color-accent-hover);
+    color: var(--color-on-accent);
+  }
+
+  [data-variant='secondary'] {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  [data-variant='secondary']:hover {
+    background-color: var(--color-surface-sunken);
+    color: var(--color-text);
+  }
+
+  [data-variant='ghost'] {
+    padding-inline: var(--space-sm);
+    background-color: transparent;
+    color: var(--color-text);
+  }
+
+  [data-variant='ghost']:hover {
+    background-color: var(--color-surface-sunken);
+    color: var(--color-text);
+  }
+
+  .trailing-icon {
+    transition: transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .button:hover .trailing-icon {
+    transform: translateX(var(--space-3xs));
+  }
+</style>

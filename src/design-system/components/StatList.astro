@@ -1,0 +1,51 @@
+---
+interface Props {
+  items: readonly { value: string; label: string }[];
+  'aria-label'?: string;
+}
+
+const { items, ...attributes } = Astro.props;
+---
+
+<dl class="stats" {...attributes}>
+  {items.map(({ value, label }) => (
+    <div class="stat">
+      <dt class="label">{label}</dt>
+      <dd class="value">{value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--column-xs), 100%), 1fr));
+    border-block: var(--border-width) solid var(--color-border);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+    padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+  }
+
+  .stat + .stat {
+    padding-inline-start: var(--space-lg);
+    border-inline-start: var(--border-width) solid var(--color-border);
+  }
+
+  .value {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-snug);
+  }
+
+  .label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+  }
+</style>

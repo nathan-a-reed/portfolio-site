@@ -1,0 +1,64 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+type Props = HTMLAttributes<'a'> & {
+  href: string;
+  /** `arrow` adds a trailing arrow for calls to action; `quiet` uses body text color. */
+  variant?: 'default' | 'arrow' | 'quiet';
+  /** Marks a link to another site with an outward arrow. */
+  external?: boolean;
+};
+
+const {
+  href,
+  variant = 'default',
+  external = false,
+  class: className,
+  ...attributes
+} = Astro.props;
+---
+
+<a class:list={['link', className]} href={href} data-variant={variant} {...attributes}>
+  <slot />
+  {external ? (
+    <Icon name="arrow-up-right" size="sm" class="link-icon" />
+  ) : (
+    variant === 'arrow' && <Icon name="arrow-right" size="sm" class="link-icon" />
+  )}
+</a>
+
+<style>
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+
+  [data-variant='arrow'] {
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+  }
+
+  [data-variant='arrow']:hover {
+    text-decoration: underline;
+  }
+
+  [data-variant='quiet'] {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  [data-variant='quiet']:hover {
+    color: var(--color-accent-text);
+    text-decoration: underline;
+  }
+
+  .link-icon {
+    transition: transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .link:hover .link-icon {
+    transform: translateX(var(--space-3xs));
+  }
+</style>

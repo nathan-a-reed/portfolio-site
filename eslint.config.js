@@ -23,6 +23,8 @@ export default defineConfig(
     // astro-eslint-parser does not support the project service and falls back to `project`.
     files: ['**/*.astro'],
     languageOptions: { parserOptions: { projectService: false, project: true } },
+    // Template expressions that return markup are typed as errors by the Astro parser.
+    rules: { '@typescript-eslint/no-unsafe-return': 'off' },
   },
   {
     files: ['**/*.js'],

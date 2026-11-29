@@ -1,0 +1,71 @@
+---
+interface Props {
+  /** Date range as displayed, such as `Feb 2024 – present`. */
+  period: string;
+  title: string;
+  /** Organization and location. */
+  subtitle?: string;
+  headingLevel?: 2 | 3 | 4;
+}
+
+const { period, title, subtitle, headingLevel = 3 } = Astro.props;
+const Heading = `h${String(headingLevel)}` as 'h2' | 'h3' | 'h4';
+---
+
+<li class="item">
+  <p class="period">{period}</p>
+  <div class="body">
+    <Heading class="title">{title}</Heading>
+    {subtitle && <p class="subtitle">{subtitle}</p>}
+    {Astro.slots.has('default') && (
+      <div class="details">
+        <slot />
+      </div>
+    )}
+  </div>
+</li>
+
+<style>
+  .item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-lg);
+    padding-block: var(--space-xl);
+    border-block-end: var(--border-width) solid var(--color-border);
+  }
+
+  .period {
+    flex: 0 1 var(--column-xs);
+    padding-block-start: var(--space-3xs);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+  }
+
+  .body {
+    flex: 1 1 var(--column-lg);
+    min-width: 0;
+  }
+
+  .title {
+    font-size: var(--font-size-xl);
+  }
+
+  .subtitle {
+    margin-block-start: var(--space-2xs);
+    color: var(--color-text-muted);
+  }
+
+  .details {
+    margin-block-start: var(--space-md);
+    color: var(--color-text);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .details :global(ul) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-inline-start: var(--space-lg);
+  }
+</style>

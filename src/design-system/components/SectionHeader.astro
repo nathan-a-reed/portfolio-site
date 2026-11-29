@@ -1,0 +1,67 @@
+---
+interface Props {
+  title: string;
+  /** Short label above the title, set in monospace, such as `01 / Selected work`. */
+  eyebrow?: string;
+  description?: string;
+  level?: 1 | 2 | 3;
+  /** Id for the heading, so a section can reference it with `aria-labelledby`. */
+  id?: string;
+  size?: 'md' | 'lg';
+}
+
+const { title, eyebrow, description, level = 2, id, size = 'md' } = Astro.props;
+const Heading = `h${String(level)}` as 'h1' | 'h2' | 'h3';
+---
+
+<header class="section-header" data-size={size}>
+  <div class="text">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <Heading class="title" id={id}>
+      {title}
+    </Heading>
+    {description && <p class="description">{description}</p>}
+  </div>
+  {Astro.slots.has('actions') && (
+    <div class="actions">
+      <slot name="actions" />
+    </div>
+  )}
+</header>
+
+<style>
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    max-width: var(--width-prose);
+  }
+
+  .eyebrow {
+    color: var(--color-accent-text);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+  }
+
+  .title {
+    font-size: var(--font-size-3xl);
+  }
+
+  [data-size='lg'] .title {
+    font-size: var(--font-size-4xl);
+  }
+
+  .description {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-normal);
+  }
+</style>

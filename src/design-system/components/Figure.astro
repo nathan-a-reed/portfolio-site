@@ -1,0 +1,36 @@
+---
+interface Props {
+  caption?: string;
+  /** `frame` draws the figure on a raised surface. */
+  variant?: 'plain' | 'frame';
+}
+
+const { caption, variant = 'frame' } = Astro.props;
+---
+
+<figure class="figure" data-variant={variant}>
+  <slot />
+  {caption && <figcaption class="caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  [data-variant='frame'] {
+    padding: var(--space-lg);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .caption {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-normal);
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'article'> & {
+  padding?: 'md' | 'lg';
+  tone?: 'surface' | 'sunken';
+  as?: 'article' | 'div' | 'li' | 'section' | 'aside';
+};
+
+const {
+  padding = 'md',
+  tone = 'surface',
+  as: Tag = 'article',
+  class: className,
+  ...attributes
+} = Astro.props;
+---
+
+<Tag class:list={['card', className]} data-padding={padding} data-tone={tone} {...attributes}>
+  <slot />
+</Tag>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+  }
+
+  [data-padding='md'] {
+    padding: var(--space-lg);
+  }
+
+  [data-padding='lg'] {
+    padding: var(--space-xl);
+  }
+
+  [data-tone='sunken'] {
+    background-color: var(--color-surface-sunken);
+  }
+</style>

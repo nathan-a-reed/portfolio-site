@@ -2,7 +2,7 @@
 
 Source for `nathanreed.dev`: background, experience, and projects, with links to each project's live demo and repository.
 
-**Status:** the Astro project and design tokens are in place. Components, pages, and hosting are added in upcoming changes.
+**Status:** the Astro project and design system are in place. Components, pages, and hosting are added in upcoming changes.
 
 ## Standards
 
@@ -14,8 +14,9 @@ A static site built with [Astro](https://astro.build) and TypeScript. Pages ship
 
 ```
 src/pages/          Routes
-src/design-system/  Tokens, themes, and fonts (see its README)
+src/design-system/  Tokens, themes, fonts, and components (see its README)
 public/             Files served as-is
+tests/e2e/          Playwright browser tests
 docs/adr/           Architecture decision records
 docs/standards/     Synced from engineering-standards
 ```
@@ -44,11 +45,12 @@ The dev server runs at `http://localhost:4321`.
 | `npm run check` | Type-check Astro and TypeScript files |
 | `npm run lint` | Lint with ESLint, including accessibility rules |
 | `npm test` | Run unit tests with Vitest |
+| `npm run test:e2e` | Run Playwright browser tests against the built site |
 | `npm run format` | Format with Prettier (`format:check` verifies only) |
 
 ## Testing
 
-Pull requests run the `CI` workflow: format check, lint, type check, unit tests, and build.
+Pull requests run the `CI` workflow: format check, lint, type check, unit tests, build, and Playwright browser tests.
 
 Unit tests check WCAG AA contrast for every palette and mode, and that raw colors, font sizes, and spacing stay in token files.
 
