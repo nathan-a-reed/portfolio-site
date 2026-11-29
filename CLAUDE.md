@@ -59,7 +59,9 @@ src/pages/          Routes
 src/design-system/  Tokens, themes, fonts, base styles, components (see its README)
 src/components/     Site-specific components (planned)
 src/layouts/        Page layouts (planned)
-src/content/        Content collections (planned)
+src/content/        Content collections: projects (Markdown) and experience (YAML)
+src/config/site.ts  Site profile: name, headline, email, links, key figures, capabilities
+src/lib/            Formatting and sorting helpers
 public/             Files served as-is
 ```
 
@@ -81,6 +83,9 @@ Rules:
 - The prod site serves `nathanreed.dev`, with `www` redirecting to the apex. Test serves `test.nathanreed.dev` and returns `X-Robots-Tag: noindex`.
 - The design system lives in `src/design-system/` and never imports application code.
 - Projects and experience are content collections; adding a project means adding a content file.
+- Schemas are in `src/content/schemas.ts`. Projects are `kind: personal` (status required; optional `repo` and `demo`) or `kind: work` (employer and role required; links rejected because the code is private).
+- Work entries describe architecture at a high level only: no client data, firm documents, account identifiers, resource names, or security configuration.
+- Content comes from the owner's career records; only confirmed facts are published. Unconfirmed figures are left out, not estimated.
 
 ## Conventions
 
