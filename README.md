@@ -2,7 +2,7 @@
 
 Source for `nathanreed.dev`: background, experience, and projects, with links to each project's live demo and repository.
 
-**Status:** the Astro project and design system are in place. Components, pages, and hosting are added in upcoming changes.
+**Status:** the design system, pages, and hosting infrastructure are in place. The deploy pipeline is added in an upcoming change.
 
 ## Standards
 
@@ -10,7 +10,20 @@ Work in this repository follows [CONTRIBUTING.md](CONTRIBUTING.md) and the share
 
 ## Architecture
 
-A static site built with [Astro](https://astro.build) and TypeScript. Pages ship no client-side JavaScript except where an interactive feature needs it.
+A static site built with [Astro](https://astro.build) and TypeScript, hosted on S3 behind CloudFront. Pages ship no client-side JavaScript except where an interactive feature needs it.
+
+```mermaid
+flowchart LR
+  visitor["Visitor"] --> cloudfront["CloudFront<br/>security headers · clean URLs"]
+  cloudfront -- "origin access control" --> bucket["S3 bucket<br/>built site"]
+  zone["Route 53 zone<br/>from aws-foundation"] -. "alias records" .-> cloudfront
+  build["npm run build<br/>dist/"] -- "cdk deploy" --> bucket
+```
+
+| Stack | Account | Contains |
+|---|---|---|
+| `PortfolioSite-Test-Web` | Test | Bucket, distribution, certificate, and records for `test.nathanreed.dev` (`noindex`) |
+| `PortfolioSite-Prod-Web` | Prod | The same for `nathanreed.dev`, with `www` redirecting to the apex |
 
 ```
 src/pages/          Routes
@@ -20,6 +33,7 @@ src/layouts/        Page shells: head metadata, header, footer
 src/components/     Site header, footer, and SEO head
 src/design-system/  Tokens, themes, fonts, and components (see its README)
 public/             Files served as-is
+infra/              CDK app that hosts the site
 tests/e2e/          Playwright browser tests
 docs/adr/           Architecture decision records
 docs/standards/     Synced from engineering-standards
@@ -30,6 +44,7 @@ docs/standards/     Synced from engineering-standards
 - **Decisions are recorded as ADRs** in [`docs/adr/`](docs/adr), starting with [0001](docs/adr/0001-record-architecture-decisions.md).
 - **Every component is checked in all six themes** ([ADR 0003](docs/adr/0003-browser-accessibility-and-visual-tests.md)): the `/styleguide` page, built outside prod, is scanned with axe and compared with reference screenshots.
 - **Search metadata comes from one component and the sitemap from `@astrojs/sitemap`** ([ADR 0004](docs/adr/0004-sitemap-and-search-metadata.md)). `robots.txt` disallows crawling everywhere except prod.
+- **Hosting is a private S3 bucket behind CloudFront** ([ADR 0005](docs/adr/0005-static-hosting-on-s3-and-cloudfront.md)), with a strict CSP, HSTS preload, clean URLs from a CloudFront Function, and immutable caching for fingerprinted assets.
 - **Color mode and palette are independent settings** ([ADR 0002](docs/adr/0002-theming-model.md)). Palettes are written once with `light-dark()`, and a saved choice is applied before first paint by a blocking external script, so the CSP needs no inline scripts.
 
 ## Adding content
@@ -63,11 +78,29 @@ The dev server runs at `http://localhost:4321`.
 
 ## Testing
 
-Pull requests run the `CI` workflow: format check, lint, type check, unit tests, build, and Playwright browser tests.
+Pull requests run the `CI` workflow: format check, lint, type check, unit tests, build, Playwright browser tests, and the infrastructure job (CDK lint, type check, assertion tests, and `cdk synth` with cdk-nag).
 
 Unit tests check WCAG AA contrast for every palette and mode, and that raw colors, font sizes, and spacing stay in token files. Browser tests scan every page and the styleguide for accessibility violations, compare styleguide screenshots in all six themes, and exercise the theme control.
 
 The design system can be browsed at `http://localhost:4321/styleguide` while the dev server runs. After an intended visual change, regenerate the reference screenshots with `npx playwright test --update-snapshots` (after `npm run build`) and review the image diff.
+
+## Infrastructure
+
+The CDK app in `infra/` is a separate npm project. It reads account IDs from `TEST_ACCOUNT_ID` and `PROD_ACCOUNT_ID` (an environment without one is left out) and packages the built `dist/`.
+
+```bash
+SITE_ENV=test npm run build
+cd infra
+npm ci
+npm test
+TEST_ACCOUNT_ID=444455556666 npm run synth
+```
+
+The hosted zones and deployment roles come from [aws-foundation](https://github.com/nathan-a-reed/aws-foundation) through the `/foundation/dns/*` SSM parameters.
+
+## Cost
+
+Expected to be a few dollars a month or less: CloudFront requests and transfer (price class 100), S3 storage, Route 53 queries, and the content deployment function. The certificate is free.
 
 ## License
 

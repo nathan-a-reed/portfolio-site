@@ -4,7 +4,8 @@ import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  { ignores: ['dist/', '.astro/', 'coverage/', 'test-results/', 'playwright-report/'] },
+  // infra/ is a separate project with its own lint configuration.
+  { ignores: ['dist/', '.astro/', 'coverage/', 'test-results/', 'playwright-report/', 'infra/'] },
   eslint.configs.recommended,
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,

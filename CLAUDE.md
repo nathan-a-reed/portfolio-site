@@ -35,7 +35,7 @@ Issue types: Epic, Story, Task, Bug, Subtask
 
 - Site: Astro 7 with TypeScript (`astro/tsconfigs/strictest`), static output; Node.js 24
 - Quality: ESLint (`typescript-eslint` strict type-checked, `eslint-plugin-astro` with `jsx-a11y`), Prettier
-- Infrastructure (planned): AWS CDK in TypeScript, strict mode; S3 behind CloudFront
+- Infrastructure: AWS CDK in TypeScript, strict mode, in `infra/` (its own npm project); S3 behind CloudFront
 - CI/CD: GitHub Actions; deploys through OIDC (planned)
 
 ## Commands
@@ -49,6 +49,8 @@ Issue types: Epic, Story, Task, Bug, Subtask
 | `npm run lint` | ESLint |
 | `npm test` | Vitest unit tests |
 | `npm run test:e2e` | Playwright tests against the built site (run `npm run build` first); set `BASE_URL` to test a deployed site |
+| `cd infra && npm ci && npm test` | CDK assertion tests and cdk-nag |
+| `cd infra && npm run synth` | `cdk synth` of every stage with cdk-nag; needs `TEST_ACCOUNT_ID` or `PROD_ACCOUNT_ID` and a built `dist/` |
 | `npx playwright test --update-snapshots` | Regenerate styleguide reference screenshots after an intended visual change |
 | `npm run format` / `npm run format:check` | Prettier |
 
@@ -63,9 +65,12 @@ src/content/        Content collections: projects (Markdown) and experience (YAM
 src/config/         Site profile (`site.ts`) and navigation
 src/lib/            Formatting and sorting helpers
 public/             Files served as-is
+infra/              CDK app: bin/app.ts, lib/config.ts, lib/stages, lib/stacks, lib/functions (CloudFront Functions), test
 ```
 
 Theming: `data-mode` and `data-palette` on `<html>`, palettes written with `light-dark()`, saved preference applied by the blocking `theme-init.js`. See `docs/adr/0002-theming-model.md`.
+
+Hosting ([ADR 0005](docs/adr/0005-static-hosting-on-s3-and-cloudfront.md)): one `PortfolioSite-<Stage>-Web` stack per environment with a private S3 bucket behind CloudFront. A CloudFront Function maps clean URLs to `.html` files and redirects `www` and trailing slashes. The CSP is defined in `infra/lib/stacks/web-stack.ts`; a new third-party script or style host must be added there.
 
 Import aliases: `@design-system/*`, `@components/*`, `@layouts/*`, `@content/*`.
 
@@ -108,7 +113,7 @@ None yet. Variables will be documented in `.env.example`. Never commit `.env`.
 
 ## Pull requests
 
-- Required CI checks: `PR hygiene / PR hygiene`, `CI / Quality`, `CI / Tests`, `CI / Build`, `CI / End-to-end`
+- Required CI checks: `PR hygiene / PR hygiene`, `CI / Quality`, `CI / Tests`, `CI / Build`, `CI / End-to-end`, `CI / Infrastructure`
 - Merge strategy: squash merge
 
 ## Confluence page map
