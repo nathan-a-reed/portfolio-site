@@ -1,0 +1,93 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Card, Cluster, Icon, Link, StatusBadge, Tag, VisuallyHidden } from '@design-system/index';
+import { areaLabels, kindLabels } from '../lib/projects';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  headingLevel?: 2 | 3;
+}
+
+const { project, headingLevel = 3 } = Astro.props;
+const { data } = project;
+const Heading = `h${String(headingLevel)}` as 'h2' | 'h3';
+const href = `/work/${project.id}`;
+const primaryArea = data.areas[0];
+---
+
+<Card class="project-card" padding="lg" data-kind={data.kind} data-areas={data.areas.join(' ')}>
+  <Cluster justify="between" gap="xs">
+    <Cluster gap="xs">
+      <Tag variant={data.kind === 'work' ? 'solid' : 'outline'}>{kindLabels[data.kind]}</Tag>
+      {primaryArea && <Tag variant="soft">{areaLabels[primaryArea]}</Tag>}
+    </Cluster>
+    {data.status && <StatusBadge status={data.status} />}
+  </Cluster>
+  <Heading class="title">
+    <a href={href}>{data.title}</a>
+  </Heading>
+  <p class="summary">{data.summary}</p>
+  <Cluster gap="xs" as="ul" role="list" aria-label="Technologies" class="stack">
+    {data.stack.slice(0, 4).map((item) => (
+      <Tag variant="code" as="li">
+        {item}
+      </Tag>
+    ))}
+  </Cluster>
+  <Cluster gap="lg" class="links">
+    <Link href={href} variant="arrow">
+      Case study<VisuallyHidden>: {data.title}</VisuallyHidden>
+    </Link>
+    {data.kind === 'personal' && data.repo && (
+      <Link href={data.repo} external>
+        Repository<VisuallyHidden>: {data.title}</VisuallyHidden>
+      </Link>
+    )}
+    {data.kind === 'personal' && data.demo && (
+      <Link href={data.demo} external>
+        Live demo<VisuallyHidden>: {data.title}</VisuallyHidden>
+      </Link>
+    )}
+    {data.kind === 'work' && (
+      <span class="private">
+        <Icon name="lock" size="sm" />
+        Private code
+      </span>
+    )}
+  </Cluster>
+</Card>
+
+<style>
+  .title {
+    font-size: var(--font-size-xl);
+    letter-spacing: var(--tracking-snug);
+  }
+
+  .title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .title a:hover {
+    color: var(--color-accent-text);
+    text-decoration: underline;
+  }
+
+  .summary {
+    flex-grow: 1;
+    color: var(--color-text-muted);
+    line-height: var(--line-height-normal);
+  }
+
+  .project-card :global(.links) {
+    margin-block-start: var(--space-xs);
+  }
+
+  .private {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+</style>

@@ -7,19 +7,25 @@ interface Props {
 const { items, ...attributes } = Astro.props;
 ---
 
-<dl class="stats" {...attributes}>
-  {items.map(({ value, label }) => (
-    <div class="stat">
-      <dt class="label">{label}</dt>
-      <dd class="value">{value}</dd>
-    </div>
-  ))}
-</dl>
+<div class="stats-container">
+  <dl class="stats" {...attributes}>
+    {items.map(({ value, label }) => (
+      <div class="stat">
+        <dt class="label">{label}</dt>
+        <dd class="value">{value}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
 
 <style>
+  /* Stacked with dividers between rows on narrow containers, a single row with column dividers on wide ones. */
+  .stats-container {
+    container-type: inline-size;
+  }
+
   .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(var(--column-xs), 100%), 1fr));
     border-block: var(--border-width) solid var(--color-border);
   }
 
@@ -28,12 +34,28 @@ const { items, ...attributes } = Astro.props;
     flex-direction: column-reverse;
     justify-content: flex-end;
     gap: var(--space-xs);
-    padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+    padding-block: var(--space-lg);
   }
 
   .stat + .stat {
-    padding-inline-start: var(--space-lg);
-    border-inline-start: var(--border-width) solid var(--color-border);
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  @container (min-width: 40rem) {
+    .stats {
+      grid-auto-columns: 1fr;
+      grid-auto-flow: column;
+    }
+
+    .stat {
+      padding-inline-end: var(--space-lg);
+    }
+
+    .stat + .stat {
+      padding-inline-start: var(--space-lg);
+      border-block-start: 0;
+      border-inline-start: var(--border-width) solid var(--color-border);
+    }
   }
 
   .value {

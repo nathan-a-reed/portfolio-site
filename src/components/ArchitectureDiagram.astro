@@ -1,0 +1,43 @@
+---
+import { DiagramConnector, DiagramNode, Figure, Grid, Stack } from '@design-system/index';
+import type { Project } from '../content/schemas';
+
+interface Props {
+  diagram: NonNullable<Project['diagram']>;
+  /** Accessible name for the figure's diagram. */
+  label: string;
+}
+
+const { diagram, label } = Astro.props;
+---
+
+<Figure caption={diagram.caption}>
+  <Stack gap="none" role="list" aria-label={label}>
+    {diagram.rows.map((row, index) => (
+      <div role="listitem">
+        {row.nodes.length === 1 ? (
+          row.nodes.map((node) => (
+            <DiagramNode
+              title={node.title}
+              emphasis={node.emphasis}
+              {...(node.detail ? { detail: node.detail } : {})}
+            />
+          ))
+        ) : (
+          <Grid min="2xs" gap="sm">
+            {row.nodes.map((node) => (
+              <DiagramNode
+                title={node.title}
+                emphasis={node.emphasis}
+                {...(node.detail ? { detail: node.detail } : {})}
+              />
+            ))}
+          </Grid>
+        )}
+        {index < diagram.rows.length - 1 && (
+          <DiagramConnector {...(row.connector ? { label: row.connector } : {})} />
+        )}
+      </div>
+    ))}
+  </Stack>
+</Figure>

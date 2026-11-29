@@ -44,7 +44,7 @@ See [ADR 0002](../../docs/adr/0002-theming-model.md). `<html>` takes `data-mode`
 | `Container` | Centered, padded column | `width`: `content`, `prose`, `narrow` |
 | `Stack` | Vertical flow | `gap`, `align` |
 | `Cluster` | Wrapping row | `gap`, `justify`, `align`, `wrap` |
-| `Grid` | Responsive columns | `gap`, `min`: `xs`, `sm`, `md`, `lg` |
+| `Grid` | Responsive columns | `gap`, `min`: `2xs`, `xs`, `sm`, `md`, `lg` |
 | `Section` | Page band with a container | `tone`, `space`, `divider`, `width` |
 | `Prose` | Long-form text rhythm | `size`: `md`, `lg` |
 

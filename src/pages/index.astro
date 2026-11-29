@@ -1,17 +1,219 @@
 ---
-import { Section, SectionHeader } from '@design-system/index';
+import { getCollection } from 'astro:content';
+import {
+  Button,
+  Card,
+  Cluster,
+  Grid,
+  Link,
+  Section,
+  SectionHeader,
+  Stack,
+  StatList,
+  Timeline,
+  TimelineItem,
+} from '@design-system/index';
+import ArchitectureDiagram from '../components/ArchitectureDiagram.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import { site } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatPeriod } from '../lib/period';
+import { sortProjects } from '../lib/projects';
+
+const projects = sortProjects(await getCollection('projects'));
+const featured = projects.filter((project) => project.data.featured);
+const [leadProject, ...otherFeatured] = featured;
+const heroProject = projects.find((project) => project.data.featured && project.data.diagram);
+
+const experience = (await getCollection('experience', (entry) => entry.data.showOnHome)).sort(
+  (first, second) => second.data.start.localeCompare(first.data.start),
+);
 ---
 
 <BaseLayout title={site.name} description={site.description} type="profile">
-  <Section tone="pattern" divider="bottom">
-    <SectionHeader
-      level={1}
-      size="lg"
-      eyebrow={site.jobTitle}
-      title={site.name}
-      description={site.headline}
-    />
+  <Section tone="pattern" divider="bottom" aria-labelledby="intro-heading">
+    <div class="hero">
+      <Stack gap="lg" class="hero-text">
+        <p class="eyebrow">Software engineer · AI and RAG systems · AWS</p>
+        <h1 id="intro-heading" class="headline">
+          {site.headline}
+        </h1>
+        <p class="intro">{site.intro}</p>
+        <Cluster gap="sm">
+          <Button href="/work" size="lg" icon="arrow-right">
+            View work
+          </Button>
+          <Button
+            href={`mailto:${site.email}`}
+            size="lg"
+            variant="secondary"
+            icon="mail"
+            iconPosition="start"
+          >
+            Email me
+          </Button>
+        </Cluster>
+      </Stack>
+      {heroProject?.data.diagram && (
+        <div class="hero-figure">
+          <ArchitectureDiagram
+            diagram={heroProject.data.diagram}
+            label={`${heroProject.data.title} architecture`}
+          />
+          <Link href={`/work/${heroProject.id}`} variant="arrow" class="hero-figure-link">
+            How it works
+          </Link>
+        </div>
+      )}
+    </div>
+  </Section>
+
+  <Section space="none" aria-label="Key figures">
+    <StatList items={site.keyFigures} />
+  </Section>
+
+  <Section aria-labelledby="work-heading">
+    <Stack gap="xl">
+      <SectionHeader
+        id="work-heading"
+        eyebrow="01 / Selected work"
+        title="Systems I have designed and built"
+      >
+        <Link slot="actions" href="/work" variant="arrow">
+          All projects
+        </Link>
+      </SectionHeader>
+      {leadProject && <ProjectCard project={leadProject} />}
+      <Grid min="sm">
+        {otherFeatured.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </Grid>
+    </Stack>
+  </Section>
+
+  <Section tone="surface" divider="both" aria-labelledby="experience-heading">
+    <Stack gap="xl">
+      <SectionHeader id="experience-heading" eyebrow="02 / Experience" title="Where I've done it">
+        <Link slot="actions" href="/about" variant="arrow">
+          Full background
+        </Link>
+      </SectionHeader>
+      <Timeline aria-label="Experience">
+        {experience.map((role) => (
+          <TimelineItem
+            period={formatPeriod(role.data.start, role.data.end)}
+            title={role.data.role}
+            subtitle={[role.data.employer, role.data.location].filter(Boolean).join(' · ')}
+          >
+            <ul>
+              {role.data.highlights.slice(0, 3).map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          </TimelineItem>
+        ))}
+      </Timeline>
+    </Stack>
+  </Section>
+
+  <Section aria-labelledby="capabilities-heading">
+    <Stack gap="xl">
+      <SectionHeader id="capabilities-heading" eyebrow="03 / How I build" title="Capabilities" />
+      <Grid min="xs" gap="md" as="ul" role="list">
+        {site.capabilities.map((group) => (
+          <Card as="li" tone="surface">
+            <h3 class="capability-title">{group.title}</h3>
+            <p class="capability-items">{group.items.join(', ')}</p>
+          </Card>
+        ))}
+      </Grid>
+    </Stack>
+  </Section>
+
+  <Section tone="sunken" divider="top" aria-labelledby="about-heading">
+    <div class="about">
+      <SectionHeader id="about-heading" eyebrow="04 / About" title="A bit about me" />
+      <Stack gap="md" class="about-text">
+        <p>{site.aboutTeaser}</p>
+        <Link href="/about" variant="arrow">
+          More about me
+        </Link>
+      </Stack>
+    </div>
   </Section>
 </BaseLayout>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3xl);
+  }
+
+  .hero :global(.hero-text) {
+    flex: 1 1 var(--column-lg);
+    min-width: 0;
+  }
+
+  .eyebrow {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+  }
+
+  .headline {
+    font-size: var(--font-size-4xl);
+  }
+
+  .intro {
+    max-width: var(--width-narrow);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .hero-figure {
+    display: flex;
+    flex: 1 1 var(--column-md);
+    flex-direction: column;
+    gap: var(--space-sm);
+    min-width: 0;
+  }
+
+  .hero-figure :global(.hero-figure-link) {
+    align-self: flex-end;
+  }
+
+  .capability-title {
+    font-size: var(--font-size-md);
+  }
+
+  .capability-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding-inline-start: var(--space-md);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .about {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xl) var(--space-3xl);
+  }
+
+  .about > :global(*) {
+    flex: 1 1 var(--column-md);
+  }
+
+  .about :global(.about-text) {
+    flex-grow: 2;
+    max-width: var(--width-prose);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+  }
+</style>
