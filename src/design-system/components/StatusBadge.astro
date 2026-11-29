@@ -1,12 +1,13 @@
 ---
 interface Props {
-  status: 'planning' | 'in-progress' | 'live';
+  status: 'planning' | 'in-progress' | 'live' | 'complete';
 }
 
 const labels: Record<Props['status'], string> = {
   planning: 'Planning',
   'in-progress': 'In progress',
   live: 'Live',
+  complete: 'Complete',
 };
 
 // Named `state` because a bare `status` in the template resolves to the deprecated `window.status`.
@@ -49,6 +50,11 @@ const { status: state } = Astro.props;
   }
 
   [data-status='live'] .marker {
+    background-color: currentColor;
+  }
+
+  [data-status='complete'] .marker {
+    border-radius: var(--radius-sm);
     background-color: currentColor;
   }
 </style>

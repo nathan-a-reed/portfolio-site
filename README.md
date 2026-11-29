@@ -83,7 +83,7 @@ Pull requests run the `CI` workflow: format check, lint, type check, unit tests,
 
 Unit tests check WCAG AA contrast for every palette and mode, and that raw colors, font sizes, and spacing stay in token files. Browser tests scan every page and the styleguide for accessibility violations, compare styleguide screenshots in all six themes, and exercise the theme control.
 
-The design system can be browsed at `http://localhost:4321/styleguide` while the dev server runs. After an intended visual change, regenerate the reference screenshots with `npx playwright test --update-snapshots` (after `npm run build`) and review the image diff.
+The design system can be browsed at `http://localhost:4321/styleguide` while the dev server runs. After an intended visual change, regenerate the reference screenshots with `npx playwright test --update-snapshots=all` (after `npm run build`) and review the image diff.
 
 ## Infrastructure
 

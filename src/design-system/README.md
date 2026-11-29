@@ -60,7 +60,7 @@ See [ADR 0002](../../docs/adr/0002-theming-model.md). `<html>` takes `data-mode`
 | `Link` | Inline and standalone links | `variant`: `default`, `arrow`, `quiet`; `external` |
 | `Card` | Bordered content block | `padding`, `tone`, `as` |
 | `Tag` | Labels and technologies | `variant`: `outline`, `soft`, `solid`, `code` |
-| `StatusBadge` | Project status; shape and text, not color alone | `status`: `planning`, `in-progress`, `live` |
+| `StatusBadge` | Project status; shape and text, not color alone | `status`: `planning`, `in-progress`, `live`, `complete` |
 | `SectionHeader` | Eyebrow, title, and description for a section | `title`, `eyebrow`, `description`, `level`, `id`, `size`; `actions` slot |
 | `Icon` | Stroke icons from `components/icons.ts` | `name`, `size`, `label` (omit for decorative) |
 | `Callout` | Notes and notices | `icon`, `title`, `tone` |
