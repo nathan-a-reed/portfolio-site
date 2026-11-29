@@ -6,8 +6,6 @@ interface Props {
 const attributes = Astro.props;
 ---
 
-{/* role="list" keeps list semantics in Safari once list-style is removed. */}
-{/* eslint-disable-next-line astro/jsx-a11y/no-redundant-roles */}
 <ol class="timeline" role="list" {...attributes}>
   <slot />
 </ol>

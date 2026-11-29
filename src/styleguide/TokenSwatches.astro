@@ -1,0 +1,108 @@
+---
+const colorTokens = [
+  'bg',
+  'surface',
+  'surface-sunken',
+  'border',
+  'border-strong',
+  'text',
+  'text-muted',
+  'accent',
+  'accent-hover',
+  'on-accent',
+  'accent-soft',
+  'accent-text',
+  'focus',
+  'inverse-surface',
+  'inverse-text',
+  'inverse-text-muted',
+  'warning-text',
+  'warning-soft',
+] as const;
+---
+
+<ul class="swatches" role="list">
+  {colorTokens.map((token) => (
+    <li class="swatch">
+      <span class="chip" data-token={token} />
+      <code>--color-{token}</code>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--column-xs), 1fr));
+    gap: var(--space-sm);
+  }
+
+  .swatch {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--font-size-xs);
+  }
+
+  .chip {
+    width: var(--target-size);
+    height: var(--target-size);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  [data-token='bg'] {
+    background-color: var(--color-bg);
+  }
+  [data-token='surface'] {
+    background-color: var(--color-surface);
+  }
+  [data-token='surface-sunken'] {
+    background-color: var(--color-surface-sunken);
+  }
+  [data-token='border'] {
+    background-color: var(--color-border);
+  }
+  [data-token='border-strong'] {
+    background-color: var(--color-border-strong);
+  }
+  [data-token='text'] {
+    background-color: var(--color-text);
+  }
+  [data-token='text-muted'] {
+    background-color: var(--color-text-muted);
+  }
+  [data-token='accent'] {
+    background-color: var(--color-accent);
+  }
+  [data-token='accent-hover'] {
+    background-color: var(--color-accent-hover);
+  }
+  [data-token='on-accent'] {
+    background-color: var(--color-on-accent);
+  }
+  [data-token='accent-soft'] {
+    background-color: var(--color-accent-soft);
+  }
+  [data-token='accent-text'] {
+    background-color: var(--color-accent-text);
+  }
+  [data-token='focus'] {
+    background-color: var(--color-focus);
+  }
+  [data-token='inverse-surface'] {
+    background-color: var(--color-inverse-surface);
+  }
+  [data-token='inverse-text'] {
+    background-color: var(--color-inverse-text);
+  }
+  [data-token='inverse-text-muted'] {
+    background-color: var(--color-inverse-text-muted);
+  }
+  [data-token='warning-text'] {
+    background-color: var(--color-warning-text);
+  }
+  [data-token='warning-soft'] {
+    background-color: var(--color-warning-soft);
+  }
+</style>
