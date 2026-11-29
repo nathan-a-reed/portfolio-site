@@ -9,7 +9,7 @@ const exemptDirectories = ['design-system/tokens', 'design-system/fonts'];
 
 const rules: { name: string; pattern: RegExp }[] = [
   { name: 'raw color', pattern: /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(/i },
-  { name: 'raw font size', pattern: /font-size:\s*(?!var\(|inherit|100%)/ },
+  { name: 'raw font size', pattern: /font-size:(?!\s*(?:var\(|inherit|100%))/ },
   {
     name: 'raw spacing',
     pattern:

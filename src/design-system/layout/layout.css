@@ -1,0 +1,42 @@
+/*
+ * Spacing for layout components. Components read --layout-gap and --layout-padding, which
+ * do not inherit, so a nested Stack never picks up its parent's gap.
+ */
+@property --layout-gap {
+  syntax: '*';
+  inherits: false;
+}
+
+[data-gap='none'] {
+  --layout-gap: 0;
+}
+[data-gap='3xs'] {
+  --layout-gap: var(--space-3xs);
+}
+[data-gap='2xs'] {
+  --layout-gap: var(--space-2xs);
+}
+[data-gap='xs'] {
+  --layout-gap: var(--space-xs);
+}
+[data-gap='sm'] {
+  --layout-gap: var(--space-sm);
+}
+[data-gap='md'] {
+  --layout-gap: var(--space-md);
+}
+[data-gap='lg'] {
+  --layout-gap: var(--space-lg);
+}
+[data-gap='xl'] {
+  --layout-gap: var(--space-xl);
+}
+[data-gap='2xl'] {
+  --layout-gap: var(--space-2xl);
+}
+[data-gap='3xl'] {
+  --layout-gap: var(--space-3xl);
+}
+[data-gap='4xl'] {
+  --layout-gap: var(--space-4xl);
+}

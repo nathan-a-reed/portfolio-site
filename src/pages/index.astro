@@ -1,6 +1,7 @@
 ---
 import '@design-system/styles';
 import themeInitUrl from '@design-system/theme/theme-init.js?url&no-inline';
+import { Cluster, Container, Grid, Prose, Section, Stack } from '@design-system/index';
 
 const title = 'Nathan Reed';
 ---
@@ -16,7 +17,41 @@ const title = 'Nathan Reed';
   </head>
   <body>
     <main>
-      <h1>{title}</h1>
+      <Section tone="pattern" divider="bottom">
+        <Stack gap="lg">
+          <h1>{title}</h1>
+          <Prose size="lg">
+            <p>Software engineer building AI and RAG systems on AWS.</p>
+          </Prose>
+          <Cluster gap="sm">
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+          </Cluster>
+        </Stack>
+      </Section>
+      <Section id="work">
+        <Grid min="sm">
+          <Stack gap="xs">
+            <h2>One</h2>
+            <p>First item.</p>
+          </Stack>
+          <Stack gap="xs">
+            <h2>Two</h2>
+            <p>Second item.</p>
+          </Stack>
+          <Stack gap="xs">
+            <h2>Three</h2>
+            <p>Third item.</p>
+          </Stack>
+        </Grid>
+      </Section>
+      <Section tone="inverse" id="contact">
+        <Container width="narrow">
+          <p>
+            Contact band on an inverted surface with a <a href="#top">link</a>.
+          </p>
+        </Container>
+      </Section>
     </main>
   </body>
 </html>

@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { Space } from './space';
+
+type Props = HTMLAttributes<'div'> & {
+  gap?: Space;
+  /** Minimum column width. Columns are added as space allows and collapse to one on small screens. */
+  min?: 'xs' | 'sm' | 'md' | 'lg';
+  as?: 'div' | 'ul' | 'ol' | 'dl' | 'section';
+};
+
+const { gap = 'lg', min = 'md', as: Tag = 'div', class: className, ...attributes } = Astro.props;
+---
+
+<Tag class:list={['grid', className]} data-gap={gap} data-min={min} {...attributes}>
+  <slot />
+</Tag>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min), 100%), 1fr));
+    gap: var(--layout-gap, var(--space-lg));
+  }
+
+  [data-min='xs'] {
+    --grid-min: var(--column-xs);
+  }
+
+  [data-min='sm'] {
+    --grid-min: var(--column-sm);
+  }
+
+  [data-min='md'] {
+    --grid-min: var(--column-md);
+  }
+
+  [data-min='lg'] {
+    --grid-min: var(--column-lg);
+  }
+</style>
