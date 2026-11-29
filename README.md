@@ -14,6 +14,8 @@ A static site built with [Astro](https://astro.build) and TypeScript. Pages ship
 
 ```
 src/pages/          Routes
+src/content/        Projects (Markdown) and experience (YAML), validated by schemas
+src/config/site.ts  Site profile shared by every page
 src/design-system/  Tokens, themes, fonts, and components (see its README)
 public/             Files served as-is
 tests/e2e/          Playwright browser tests
@@ -26,6 +28,13 @@ docs/standards/     Synced from engineering-standards
 - **Decisions are recorded as ADRs** in [`docs/adr/`](docs/adr), starting with [0001](docs/adr/0001-record-architecture-decisions.md).
 - **Every component is checked in all six themes** ([ADR 0003](docs/adr/0003-browser-accessibility-and-visual-tests.md)): the `/styleguide` page, built outside prod, is scanned with axe and compared with reference screenshots.
 - **Color mode and palette are independent settings** ([ADR 0002](docs/adr/0002-theming-model.md)). Palettes are written once with `light-dark()`, and a saved choice is applied before first paint by a blocking external script, so the CSP needs no inline scripts.
+
+## Adding content
+
+- **Project:** add `src/content/projects/<slug>.md` with the frontmatter defined in `src/content/schemas.ts`; the body is the case study. Use `kind: personal` with a `repo` link, or `kind: work` for employer projects, which cannot carry links.
+- **Role:** add `src/content/experience/<slug>.yaml`.
+
+An entry that does not match its schema fails the build with the file and field named.
 
 ## Local development
 
