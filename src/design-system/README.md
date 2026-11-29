@@ -33,6 +33,10 @@ See [ADR 0002](../../docs/adr/0002-theming-model.md). `<html>` takes `data-mode`
 2. Add the id and label to `palettes` in `theme/theme-config.ts`.
 3. Run `npm test` to check contrast.
 
+## Styleguide
+
+`/styleguide` (in `src/styleguide/`, outside the design system so it can use site tooling) shows every token and component in every theme. It is not built for prod. New components and variants are added to it, so they get screenshot and accessibility coverage.
+
 ## Layout components
 
 | Component | Use | Props |

@@ -1,0 +1,201 @@
+---
+const fontSizes = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl'] as const;
+const spaces = ['3xs', '2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const;
+const radii = ['sm', 'md', 'lg', 'xl', 'full'] as const;
+---
+
+<div class="scales">
+  <section aria-labelledby="type-scale">
+    <h3 id="type-scale" class="label">
+      Type scale
+    </h3>
+    <ul class="list" role="list">
+      {fontSizes.map((size) => (
+        <li class="type-row">
+          <code>--font-size-{size}</code>
+          <span class="type-sample" data-size={size}>
+            Retrieval grounded answers
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="space-scale">
+    <h3 id="space-scale" class="label">
+      Space scale
+    </h3>
+    <ul class="list" role="list">
+      {spaces.map((space) => (
+        <li class="space-row">
+          <code>--space-{space}</code>
+          <span class="space-bar" data-space={space} />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="radius-scale">
+    <h3 id="radius-scale" class="label">
+      Radius scale
+    </h3>
+    <ul class="radii" role="list">
+      {radii.map((radius) => (
+        <li class="radius-item">
+          <span class="radius-box" data-radius={radius} />
+          <code>--radius-{radius}</code>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <p class="mono-sample">--font-mono: JetBrains Mono for labels, figures, and code</p>
+</div>
+
+<style>
+  .scales {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+  }
+
+  .label {
+    margin-block-end: var(--space-md);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .type-row,
+  .space-row {
+    display: grid;
+    grid-template-columns: var(--column-xs) 1fr;
+    align-items: center;
+    gap: var(--space-md);
+    font-size: var(--font-size-xs);
+  }
+
+  .type-sample {
+    overflow: hidden;
+    line-height: var(--line-height-snug);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  [data-size='2xs'] {
+    font-size: var(--font-size-2xs);
+  }
+  [data-size='xs'] {
+    font-size: var(--font-size-xs);
+  }
+  [data-size='sm'] {
+    font-size: var(--font-size-sm);
+  }
+  [data-size='md'] {
+    font-size: var(--font-size-md);
+  }
+  [data-size='lg'] {
+    font-size: var(--font-size-lg);
+  }
+  [data-size='xl'] {
+    font-size: var(--font-size-xl);
+  }
+  [data-size='2xl'] {
+    font-size: var(--font-size-2xl);
+  }
+  [data-size='3xl'] {
+    font-size: var(--font-size-3xl);
+  }
+  [data-size='4xl'] {
+    font-size: var(--font-size-4xl);
+  }
+  [data-size='5xl'] {
+    font-size: var(--font-size-5xl);
+  }
+
+  .space-bar {
+    height: var(--space-sm);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-accent);
+  }
+
+  [data-space='3xs'] {
+    width: var(--space-3xs);
+  }
+  [data-space='2xs'] {
+    width: var(--space-2xs);
+  }
+  [data-space='xs'] {
+    width: var(--space-xs);
+  }
+  [data-space='sm'] {
+    width: var(--space-sm);
+  }
+  [data-space='md'] {
+    width: var(--space-md);
+  }
+  [data-space='lg'] {
+    width: var(--space-lg);
+  }
+  [data-space='xl'] {
+    width: var(--space-xl);
+  }
+  [data-space='2xl'] {
+    width: var(--space-2xl);
+  }
+  [data-space='3xl'] {
+    width: var(--space-3xl);
+  }
+  [data-space='4xl'] {
+    width: var(--space-4xl);
+  }
+
+  .radii {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+  }
+
+  .radius-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--font-size-xs);
+  }
+
+  .radius-box {
+    width: var(--space-3xl);
+    height: var(--space-3xl);
+    border: var(--border-width-strong) solid var(--color-border-strong);
+    background-color: var(--color-surface);
+  }
+
+  [data-radius='sm'] {
+    border-radius: var(--radius-sm);
+  }
+  [data-radius='md'] {
+    border-radius: var(--radius-md);
+  }
+  [data-radius='lg'] {
+    border-radius: var(--radius-lg);
+  }
+  [data-radius='xl'] {
+    border-radius: var(--radius-xl);
+  }
+  [data-radius='full'] {
+    border-radius: var(--radius-full);
+  }
+
+  .mono-sample {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+  }
+</style>

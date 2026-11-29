@@ -49,6 +49,7 @@ Issue types: Epic, Story, Task, Bug, Subtask
 | `npm run lint` | ESLint |
 | `npm test` | Vitest unit tests |
 | `npm run test:e2e` | Playwright tests against the built site (run `npm run build` first); set `BASE_URL` to test a deployed site |
+| `npx playwright test --update-snapshots` | Regenerate styleguide reference screenshots after an intended visual change |
 | `npm run format` / `npm run format:check` | Prettier |
 
 ## Architecture
@@ -65,6 +66,8 @@ public/             Files served as-is
 Theming: `data-mode` and `data-palette` on `<html>`, palettes written with `light-dark()`, saved preference applied by the blocking `theme-init.js`. See `docs/adr/0002-theming-model.md`.
 
 Import aliases: `@design-system/*`, `@components/*`, `@layouts/*`, `@content/*`.
+
+`SITE_ENV` (`development` default, `test`, `prod`; declared with `astro:env`) selects the deployment. `/styleguide` is built for every environment except `prod`.
 
 Tests: unit tests sit beside the code (`*.test.ts`); browser tests are in `tests/e2e/`. `@playwright/test` is pinned to the version whose Chromium is preinstalled in the cloud development environment.
 
@@ -87,6 +90,8 @@ Rules:
 ## Testing
 
 - Requirements: as defined in `docs/standards/frontend.md`; Lighthouse 95 or higher in every category on mobile
+- Accessibility: axe scans (`@axe-core/playwright`) of every page and of the styleguide in all six themes must report no violations
+- Visual: styleguide screenshots in all six themes ([ADR 0003](docs/adr/0003-browser-accessibility-and-visual-tests.md))
 - External services: none; smoke tests run against the test environment
 - Known flaky tests: None.
 

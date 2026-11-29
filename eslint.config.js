@@ -24,7 +24,11 @@ export default defineConfig(
     files: ['**/*.astro'],
     languageOptions: { parserOptions: { projectService: false, project: true } },
     // Template expressions that return markup are typed as errors by the Astro parser.
-    rules: { '@typescript-eslint/no-unsafe-return': 'off' },
+    rules: {
+      '@typescript-eslint/no-unsafe-return': 'off',
+      // role="list" on styled lists keeps list semantics in Safari once list-style is removed.
+      'astro/jsx-a11y/no-redundant-roles': ['error', { ul: ['list'], ol: ['list'] }],
+    },
   },
   {
     files: ['**/*.js'],

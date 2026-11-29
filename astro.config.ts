@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 
 export default defineConfig({
   site: 'https://nathanreed.dev',
@@ -13,6 +13,17 @@ export default defineConfig({
   vite: {
     build: {
       assetsInlineLimit: 0,
+    },
+  },
+  env: {
+    schema: {
+      // Which deployment the build is for. Development-only pages are left out of `prod`.
+      SITE_ENV: envField.enum({
+        context: 'server',
+        access: 'public',
+        values: ['development', 'test', 'prod'],
+        default: 'development',
+      }),
     },
   },
 });
