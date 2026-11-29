@@ -12,3 +12,5 @@ playwright-report/
 !.env.example
 CLAUDE.local.md
 .claude/settings.local.json
+.lighthouseci/
+lighthouse-results/
