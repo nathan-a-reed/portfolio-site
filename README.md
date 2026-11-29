@@ -2,7 +2,7 @@
 
 Source for `nathanreed.dev`: background, experience, and projects, with links to each project's live demo and repository.
 
-**Status:** the design system, pages, and hosting infrastructure are in place. The deploy pipeline is added in an upcoming change.
+**Status:** the design system, pages, hosting infrastructure, and deploy pipeline are in place; the site is not yet launched.
 
 ## Standards
 
@@ -44,6 +44,7 @@ docs/standards/     Synced from engineering-standards
 - **Decisions are recorded as ADRs** in [`docs/adr/`](docs/adr), starting with [0001](docs/adr/0001-record-architecture-decisions.md).
 - **Every component is checked in all six themes** ([ADR 0003](docs/adr/0003-browser-accessibility-and-visual-tests.md)): the `/styleguide` page, built outside prod, is scanned with axe and compared with reference screenshots.
 - **Search metadata comes from one component and the sitemap from `@astrojs/sitemap`** ([ADR 0004](docs/adr/0004-sitemap-and-search-metadata.md)). `robots.txt` disallows crawling everywhere except prod.
+- **Deploys go through GitHub Actions with OIDC** ([ADR 0006](docs/adr/0006-deploy-pipeline.md)): test on every merge, prod by manual dispatch from `main`, each followed by smoke tests and Lighthouse.
 - **Hosting is a private S3 bucket behind CloudFront** ([ADR 0005](docs/adr/0005-static-hosting-on-s3-and-cloudfront.md)), with a strict CSP, HSTS preload, clean URLs from a CloudFront Function, and immutable caching for fingerprinted assets.
 - **Color mode and palette are independent settings** ([ADR 0002](docs/adr/0002-theming-model.md)). Palettes are written once with `light-dark()`, and a saved choice is applied before first paint by a blocking external script, so the CSP needs no inline scripts.
 
@@ -97,6 +98,18 @@ TEST_ACCOUNT_ID=444455556666 npm run synth
 ```
 
 The hosted zones and deployment roles come from [aws-foundation](https://github.com/nathan-a-reed/aws-foundation) through the `/foundation/dns/*` SSM parameters.
+
+## Deployment
+
+| Workflow | Runs | Does |
+|---|---|---|
+| `CI` | Every pull request | Format, lint, type checks, unit tests, build, browser tests, and the infrastructure job; deploys nothing |
+| `Deploy test` | Every push to `main` | Builds with `SITE_ENV=test`, deploys `PortfolioSite-Test-*`, then runs smoke tests and Lighthouse against `https://test.nathanreed.dev` |
+| `Deploy prod` | Started manually from `main` | Builds with `SITE_ENV=prod`, deploys `PortfolioSite-Prod-*`, then runs smoke tests and Lighthouse against `https://nathanreed.dev` |
+
+Deploys authenticate through the OIDC deployment roles from `aws-foundation`; no AWS keys are stored in GitHub ([ADR 0006](docs/adr/0006-deploy-pipeline.md)). Each GitHub environment (`test`, `prod`) needs the variables `AWS_ACCOUNT_ID` and `AWS_DEPLOY_ROLE_ARN`, and `prod` must allow deployments only from `main`.
+
+`cdk deploy` uploads the build and invalidates the distribution's cached HTML. Lighthouse fails the run if any page scores below 95 in any category on mobile; run it locally with `npm run lighthouse -- <url>`.
 
 ## Cost
 
