@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import { Grid, Section } from '@design-system/index';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProjectFilter from '../components/ProjectFilter.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import { areaLabels, sortProjects, usedAreas, type ProjectFilter as Filter } from '../lib/projects';
+
+const projects = sortProjects(await getCollection('projects'));
+const options: { value: Filter; label: string }[] = [
+  { value: 'all', label: 'All' },
+  ...usedAreas(projects).map((area) => ({ value: area, label: areaLabels[area] })),
+  { value: 'work', label: 'Professional' },
+  { value: 'personal', label: 'Personal' },
+];
+---
+
+<PageLayout
+  title="Work"
+  description="Projects by Nathan Reed: retrieval-augmented AI assistants, serverless applications on AWS, and the infrastructure behind them."
+  eyebrow="Work"
+  heading="Projects and case studies"
+  intro="Professional work for my employer is described at the architecture level, since the code is private. Personal projects link to their repositories."
+>
+  <Section aria-label="Projects">
+    <ProjectFilter options={options} total={projects.length}>
+      <Grid min="md" as="ul" role="list">
+        {projects.map((project) => (
+          <li
+            class="project-item"
+            data-project-kind={project.data.kind}
+            data-project-areas={project.data.areas.join(' ')}
+          >
+            <ProjectCard project={project} headingLevel={2} />
+          </li>
+        ))}
+      </Grid>
+    </ProjectFilter>
+  </Section>
+</PageLayout>
+
+<style>
+  .project-item {
+    display: flex;
+  }
+
+  .project-item[hidden] {
+    display: none;
+  }
+
+  .project-item > :global(*) {
+    flex: 1;
+  }
+</style>

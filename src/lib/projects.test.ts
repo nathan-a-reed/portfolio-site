@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sortProjects, usedAreas } from './projects';
+import { matchesFilter, sortProjects, usedAreas } from './projects';
 
 const project = (id: string, featured: boolean, order: number) => ({
   id,
@@ -22,5 +22,23 @@ describe('usedAreas', () => {
   it('lists each area once in declaration order', () => {
     const areas = usedAreas([{ data: { areas: ['cloud', 'ai'] } }, { data: { areas: ['ai'] } }]);
     expect(areas).toEqual(['ai', 'cloud']);
+  });
+});
+
+describe('matchesFilter', () => {
+  const project = { kind: 'work', areas: ['ai', 'cloud'] } as const;
+
+  it('matches everything for all', () => {
+    expect(matchesFilter(project, 'all')).toBe(true);
+  });
+
+  it('matches by kind', () => {
+    expect(matchesFilter(project, 'work')).toBe(true);
+    expect(matchesFilter(project, 'personal')).toBe(false);
+  });
+
+  it('matches by area', () => {
+    expect(matchesFilter(project, 'cloud')).toBe(true);
+    expect(matchesFilter(project, 'hardware')).toBe(false);
   });
 });
