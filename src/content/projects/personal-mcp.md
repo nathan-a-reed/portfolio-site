@@ -6,8 +6,8 @@ status: in-progress
 areas: [ai, cloud, security]
 stack: [MCP, AWS Lambda (Python), API Gateway, Cognito, DynamoDB, S3, KMS, AWS CDK]
 repo: https://github.com/nathan-a-reed/personal-mcp
+order: 3
 featured: true
-order: 2
 diagram:
   caption: Each stage deploys four stacks in order. Auth and Data are stateful and retained in prod.
   rows:

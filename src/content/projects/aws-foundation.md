@@ -6,7 +6,8 @@ status: live
 areas: [cloud, security]
 stack: [AWS CDK, TypeScript, AWS Organizations, IAM Identity Center, CloudTrail, Route 53, GitHub Actions]
 repo: https://github.com/nathan-a-reed/aws-foundation
-order: 5
+order: 4
+featured: true
 diagram:
   caption: Workloads read shared values from SSM parameters under /foundation/ and never reference foundation resources directly.
   rows:

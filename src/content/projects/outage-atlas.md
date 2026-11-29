@@ -6,8 +6,7 @@ status: planning
 areas: [ai, data]
 stack: [Amazon Bedrock, Python, TypeScript, React, AWS CDK]
 repo: https://github.com/nathan-a-reed/outage-atlas
-featured: true
-order: 3
+order: 5
 ---
 
 ## The idea

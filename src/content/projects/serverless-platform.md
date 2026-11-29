@@ -6,7 +6,8 @@ employer: Lotane & Associates
 role: Designed, built, and deployed the applications and their pipeline
 areas: [cloud]
 stack: [AWS CDK (TypeScript), AWS Lambda (Python), API Gateway, DynamoDB, S3, GitHub Actions]
-order: 6
+order: 1
+featured: true
 diagram:
   caption: Every change goes through review and tests; test deploys automatically and prod needs a manual action.
   rows:
