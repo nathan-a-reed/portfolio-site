@@ -36,7 +36,7 @@ Issue types: Epic, Story, Task, Bug, Subtask
 - Site: Astro 7 with TypeScript (`astro/tsconfigs/strictest`), static output; Node.js 24
 - Quality: ESLint (`typescript-eslint` strict type-checked, `eslint-plugin-astro` with `jsx-a11y`), Prettier
 - Infrastructure: AWS CDK in TypeScript, strict mode, in `infra/` (its own npm project); S3 behind CloudFront
-- CI/CD: GitHub Actions; deploys through OIDC (planned)
+- CI/CD: GitHub Actions; `Deploy test` on push to `main`, `Deploy prod` by manual dispatch from `main`, both through OIDC ([ADR 0006](docs/adr/0006-deploy-pipeline.md))
 
 ## Commands
 
@@ -49,6 +49,8 @@ Issue types: Epic, Story, Task, Bug, Subtask
 | `npm run lint` | ESLint |
 | `npm test` | Vitest unit tests |
 | `npm run test:e2e` | Playwright tests against the built site (run `npm run build` first); set `BASE_URL` to test a deployed site |
+| `npm run lighthouse -- <url>` | Lighthouse CI on every page; fails below 95 in any category |
+| `BASE_URL=<url> npx playwright test --grep @smoke` | Post-deploy smoke tests |
 | `cd infra && npm ci && npm test` | CDK assertion tests and cdk-nag |
 | `cd infra && npm run synth` | `cdk synth` of every stage with cdk-nag; needs `TEST_ACCOUNT_ID` or `PROD_ACCOUNT_ID` and a built `dist/` |
 | `npx playwright test --update-snapshots` | Regenerate styleguide reference screenshots after an intended visual change |
@@ -104,7 +106,7 @@ Rules:
 - Requirements: as defined in `docs/standards/frontend.md`; Lighthouse 95 or higher in every category on mobile
 - Accessibility: axe scans (`@axe-core/playwright`) of every page and of the styleguide in all six themes must report no violations
 - Visual: styleguide screenshots in all six themes ([ADR 0003](docs/adr/0003-browser-accessibility-and-visual-tests.md))
-- External services: none; smoke tests run against the test environment
+- External services: none; smoke tests (`@smoke`) and Lighthouse run against each environment after deploy
 - Known flaky tests: None.
 
 ## Configuration and secrets
