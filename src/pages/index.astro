@@ -1,4 +1,7 @@
 ---
+import '@design-system/styles';
+import themeInitUrl from '@design-system/theme/theme-init.js?url&no-inline';
+
 const title = 'Nathan Reed';
 ---
 
@@ -7,6 +10,8 @@ const title = 'Nathan Reed';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline src={themeInitUrl}></script>
     <title>{title}</title>
   </head>
   <body>

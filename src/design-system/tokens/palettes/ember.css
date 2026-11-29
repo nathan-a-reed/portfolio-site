@@ -1,0 +1,22 @@
+/* Ember: Warm neutrals with a copper accent. Each value is light-dark(<light>, <dark>). */
+:root[data-palette='ember'] {
+  --color-bg: light-dark(oklch(97.9% 0.006 75), oklch(18% 0.01 50));
+  --color-surface: light-dark(oklch(99.5% 0.003 75), oklch(22% 0.012 50));
+  --color-surface-sunken: light-dark(oklch(95.2% 0.01 70), oklch(15.5% 0.008 50));
+  --color-border: light-dark(oklch(90% 0.012 70), oklch(29.5% 0.016 50));
+  --color-border-strong: light-dark(oklch(82.5% 0.016 65), oklch(38.5% 0.018 50));
+  --color-text: light-dark(oklch(21% 0.014 50), oklch(95% 0.008 75));
+  --color-text-muted: light-dark(oklch(46% 0.02 50), oklch(75% 0.016 65));
+  --color-accent: light-dark(oklch(53% 0.14 42), oklch(76% 0.12 55));
+  --color-accent-hover: light-dark(oklch(47% 0.13 40), oklch(81% 0.105 58));
+  --color-on-accent: light-dark(oklch(100% 0 0), oklch(19% 0.03 45));
+  --color-accent-soft: light-dark(oklch(95% 0.03 55), oklch(30% 0.05 45));
+  --color-accent-text: light-dark(oklch(50% 0.14 40), oklch(80% 0.11 58));
+  --color-focus: light-dark(oklch(53% 0.14 42), oklch(76% 0.12 55));
+  --color-inverse-surface: light-dark(oklch(23% 0.018 45), oklch(28% 0.03 45));
+  --color-inverse-text: light-dark(oklch(97% 0.006 75), oklch(96% 0.007 75));
+  --color-inverse-text-muted: light-dark(oklch(83% 0.016 60), oklch(81% 0.016 65));
+  --color-warning-text: light-dark(oklch(47% 0.1 90), oklch(84% 0.11 95));
+  --color-warning-soft: light-dark(oklch(95% 0.045 95), oklch(31% 0.05 85));
+  --color-pattern: var(--color-border);
+}
