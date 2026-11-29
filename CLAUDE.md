@@ -53,7 +53,7 @@ Issue types: Epic, Story, Task, Bug, Subtask
 | `BASE_URL=<url> npx playwright test --grep @smoke` | Post-deploy smoke tests |
 | `cd infra && npm ci && npm test` | CDK assertion tests and cdk-nag |
 | `cd infra && npm run synth` | `cdk synth` of every stage with cdk-nag; needs `TEST_ACCOUNT_ID` or `PROD_ACCOUNT_ID` and a built `dist/` |
-| `npx playwright test --update-snapshots` | Regenerate styleguide reference screenshots after an intended visual change |
+| `npx playwright test --update-snapshots=all` | Regenerate styleguide reference screenshots after an intended visual change |
 | `npm run format` / `npm run format:check` | Prettier |
 
 ## Architecture
