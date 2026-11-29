@@ -24,6 +24,7 @@ docs/standards/     Synced from engineering-standards
 ## Key decisions
 
 - **Decisions are recorded as ADRs** in [`docs/adr/`](docs/adr), starting with [0001](docs/adr/0001-record-architecture-decisions.md).
+- **Every component is checked in all six themes** ([ADR 0003](docs/adr/0003-browser-accessibility-and-visual-tests.md)): the `/styleguide` page, built outside prod, is scanned with axe and compared with reference screenshots.
 - **Color mode and palette are independent settings** ([ADR 0002](docs/adr/0002-theming-model.md)). Palettes are written once with `light-dark()`, and a saved choice is applied before first paint by a blocking external script, so the CSP needs no inline scripts.
 
 ## Local development
@@ -52,7 +53,9 @@ The dev server runs at `http://localhost:4321`.
 
 Pull requests run the `CI` workflow: format check, lint, type check, unit tests, build, and Playwright browser tests.
 
-Unit tests check WCAG AA contrast for every palette and mode, and that raw colors, font sizes, and spacing stay in token files.
+Unit tests check WCAG AA contrast for every palette and mode, and that raw colors, font sizes, and spacing stay in token files. Browser tests scan every page and the styleguide for accessibility violations, compare styleguide screenshots in all six themes, and exercise the theme control.
+
+The design system can be browsed at `http://localhost:4321/styleguide` while the dev server runs. After an intended visual change, regenerate the reference screenshots with `npx playwright test --update-snapshots` (after `npm run build`) and review the image diff.
 
 ## License
 
