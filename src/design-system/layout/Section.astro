@@ -1,0 +1,84 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Container from './Container.astro';
+
+type Props = HTMLAttributes<'section'> & {
+  /** Background: page color, a raised surface, a recessed surface, an inverted band, or the dot pattern. */
+  tone?: 'default' | 'surface' | 'sunken' | 'inverse' | 'pattern';
+  /** Vertical padding. */
+  space?: 'none' | 'md' | 'lg';
+  divider?: 'none' | 'top' | 'bottom' | 'both';
+  width?: 'content' | 'prose' | 'narrow';
+  as?: 'section' | 'div' | 'header' | 'footer' | 'aside';
+};
+
+const {
+  tone = 'default',
+  space = 'lg',
+  divider = 'none',
+  width = 'content',
+  as: Tag = 'section',
+  class: className,
+  ...attributes
+} = Astro.props;
+---
+
+<Tag
+  class:list={['section', className]}
+  data-tone={tone}
+  data-space={space}
+  data-divider={divider}
+  {...attributes}
+>
+  <Container width={width}>
+    <slot />
+  </Container>
+</Tag>
+
+<style>
+  .section {
+    padding-block: var(--section-space);
+  }
+
+  [data-space='none'] {
+    --section-space: 0;
+  }
+
+  [data-space='md'] {
+    --section-space: var(--space-3xl);
+  }
+
+  [data-space='lg'] {
+    --section-space: var(--space-section);
+  }
+
+  [data-tone='surface'] {
+    background-color: var(--color-surface);
+  }
+
+  [data-tone='sunken'] {
+    background-color: var(--color-surface-sunken);
+  }
+
+  [data-tone='inverse'] {
+    background-color: var(--color-inverse-surface);
+    color: var(--color-inverse-text);
+    color-scheme: dark;
+  }
+
+  [data-tone='pattern'] {
+    background-color: var(--color-bg);
+    background-image: radial-gradient(var(--color-pattern) 1px, transparent 1px);
+    background-size: var(--space-lg) var(--space-lg);
+  }
+
+  [data-divider='top'],
+  [data-divider='both'] {
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  [data-divider='bottom'],
+  [data-divider='both'] {
+    border-block-end: var(--border-width) solid var(--color-border);
+  }
+</style>

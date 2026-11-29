@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'div'> & {
+  /** Maximum content width: `content` for pages, `prose` for reading, `narrow` for short blocks. */
+  width?: 'content' | 'prose' | 'narrow';
+  as?: 'div' | 'header' | 'footer' | 'nav' | 'main' | 'article';
+};
+
+const { width = 'content', as: Tag = 'div', class: className, ...attributes } = Astro.props;
+---
+
+<Tag class:list={['container', className]} data-width={width} {...attributes}>
+  <slot />
+</Tag>
+
+<style>
+  .container {
+    width: 100%;
+    max-width: calc(var(--container-width) + 2 * var(--space-gutter));
+    margin-inline: auto;
+    padding-inline: var(--space-gutter);
+  }
+
+  [data-width='content'] {
+    --container-width: var(--width-content);
+  }
+
+  [data-width='prose'] {
+    --container-width: var(--width-prose);
+  }
+
+  [data-width='narrow'] {
+    --container-width: var(--width-narrow);
+  }
+</style>

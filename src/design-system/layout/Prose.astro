@@ -1,0 +1,67 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'div'> & {
+  size?: 'md' | 'lg';
+};
+
+const { size = 'md', class: className, ...attributes } = Astro.props;
+---
+
+<div class:list={['prose', className]} data-size={size} {...attributes}>
+  <slot />
+</div>
+
+<style>
+  .prose {
+    max-width: var(--width-prose);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-relaxed);
+  }
+
+  [data-size='lg'] {
+    font-size: var(--font-size-lg);
+  }
+
+  .prose > :global(* + *) {
+    margin-block-start: var(--space-md);
+  }
+
+  .prose > :global(:is(h2, h3, h4)) {
+    margin-block-start: var(--space-2xl);
+    line-height: var(--line-height-snug);
+  }
+
+  .prose > :global(:is(h2, h3, h4) + *) {
+    margin-block-start: var(--space-sm);
+  }
+
+  .prose :global(h2) {
+    font-size: var(--font-size-2xl);
+    letter-spacing: var(--tracking-snug);
+  }
+
+  .prose :global(h3) {
+    font-size: var(--font-size-xl);
+  }
+
+  .prose :global(:is(ul, ol)) {
+    padding-inline-start: var(--space-lg);
+  }
+
+  .prose :global(li + li) {
+    margin-block-start: var(--space-xs);
+  }
+
+  .prose :global(code) {
+    padding: var(--space-3xs) var(--space-2xs);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-sunken);
+  }
+
+  .prose :global(blockquote) {
+    padding-inline-start: var(--space-md);
+    border-inline-start: var(--border-width-strong) solid var(--color-border-strong);
+    color: var(--color-text-muted);
+  }
+</style>

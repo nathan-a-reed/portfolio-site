@@ -5,5 +5,9 @@
 import './fonts/fonts.css';
 import './tokens/scale.css';
 import './tokens/color-scheme.css';
+import './base/reset.css';
+import './base/base.css';
+import './base/motion.css';
+import './layout/layout.css';
 
 import.meta.glob('./tokens/palettes/*.css', { eager: true });

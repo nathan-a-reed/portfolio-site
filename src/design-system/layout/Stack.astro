@@ -1,0 +1,43 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { Space } from './space';
+
+type Props = HTMLAttributes<'div'> & {
+  gap?: Space;
+  /** Cross-axis alignment of children. */
+  align?: 'stretch' | 'start' | 'center' | 'end';
+  as?: 'div' | 'section' | 'article' | 'header' | 'footer' | 'ul' | 'ol' | 'dl' | 'form' | 'nav';
+};
+
+const {
+  gap = 'md',
+  align = 'stretch',
+  as: Tag = 'div',
+  class: className,
+  ...attributes
+} = Astro.props;
+---
+
+<Tag class:list={['stack', className]} data-gap={gap} data-align={align} {...attributes}>
+  <slot />
+</Tag>
+
+<style>
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-gap, var(--space-md));
+  }
+
+  [data-align='start'] {
+    align-items: flex-start;
+  }
+
+  [data-align='center'] {
+    align-items: center;
+  }
+
+  [data-align='end'] {
+    align-items: flex-end;
+  }
+</style>
