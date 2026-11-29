@@ -2,11 +2,45 @@
 
 Source for `nathanreed.dev`: background, experience, and projects, with links to each project's live demo and repository.
 
-**Status:** planning. Site code is added in upcoming changes.
+**Status:** the Astro project is scaffolded. The design system, pages, and hosting are added in upcoming changes.
 
 ## Standards
 
 Work in this repository follows [CONTRIBUTING.md](CONTRIBUTING.md) and the shared standards in [`docs/standards/`](docs/standards), synced from [engineering-standards](https://github.com/nathan-a-reed/engineering-standards). Shared AWS accounts, deployment roles, and DNS come from [aws-foundation](https://github.com/nathan-a-reed/aws-foundation).
+
+## Architecture
+
+A static site built with [Astro](https://astro.build) and TypeScript. Pages ship no client-side JavaScript except where an interactive feature needs it.
+
+```
+src/pages/          Routes
+public/             Files served as-is
+docs/standards/     Synced from engineering-standards
+```
+
+## Local development
+
+Prerequisites: Node.js 24 (see `.nvmrc`) and npm.
+
+```bash
+npm ci
+npm run dev
+```
+
+The dev server runs at `http://localhost:4321`.
+
+| Command | Does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Build the static site into `dist/` |
+| `npm run preview` | Serve the built site locally |
+| `npm run check` | Type-check Astro and TypeScript files |
+| `npm run lint` | Lint with ESLint, including accessibility rules |
+| `npm run format` | Format with Prettier (`format:check` verifies only) |
+
+## Testing
+
+Pull requests run the `CI` workflow: format check, lint, type check, and build.
 
 ## License
 
