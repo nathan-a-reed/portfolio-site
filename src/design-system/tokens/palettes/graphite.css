@@ -1,6 +1,6 @@
 /* Graphite: Neutral grays with a blue accent. The default palette. Each value is light-dark(<light>, <dark>). */
-:root,
-:root[data-palette='graphite'] {
+:where(:root),
+[data-palette='graphite'] {
   --color-bg: light-dark(oklch(98.2% 0.002 100), oklch(17.5% 0.006 285));
   --color-surface: light-dark(oklch(100% 0 0), oklch(21.5% 0.007 285));
   --color-surface-sunken: light-dark(oklch(95.5% 0.003 100), oklch(15% 0.005 285));
