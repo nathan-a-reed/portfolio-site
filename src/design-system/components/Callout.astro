@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+interface Props {
+  icon?: IconName;
+  title?: string;
+  tone?: 'neutral' | 'accent';
+}
+
+const { icon = 'info', title, tone = 'neutral' } = Astro.props;
+---
+
+<aside class="callout" data-tone={tone}>
+  <Icon name={icon} class="callout-icon" />
+  <div class="body">
+    {title && <p class="title">{title}</p>}
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .callout {
+    display: flex;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+  }
+
+  [data-tone='accent'] {
+    border-color: transparent;
+    background-color: var(--color-accent-soft);
+  }
+
+  .callout :global(.callout-icon) {
+    margin-block-start: var(--space-3xs);
+    color: var(--color-text-muted);
+  }
+
+  [data-tone='accent'] :global(.callout-icon) {
+    color: var(--color-accent-text);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .title {
+    font-weight: var(--font-weight-semibold);
+  }
+</style>

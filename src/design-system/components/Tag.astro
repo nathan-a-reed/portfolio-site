@@ -1,0 +1,50 @@
+---
+interface Props {
+  /** `outline` for neutral labels, `soft` for accent categories, `solid` for emphasis, `code` for technologies. */
+  variant?: 'outline' | 'soft' | 'solid' | 'code';
+  as?: 'span' | 'li';
+}
+
+const { variant = 'outline', as: Tag = 'span' } = Astro.props;
+---
+
+<Tag class="tag" data-variant={variant}>
+  <slot />
+</Tag>
+
+<style>
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-2xs) var(--space-sm);
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-snug);
+    white-space: nowrap;
+  }
+
+  [data-variant='outline'] {
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+  }
+
+  [data-variant='soft'] {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent-text);
+  }
+
+  [data-variant='solid'] {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  [data-variant='code'] {
+    border-color: var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-weight: var(--font-weight-regular);
+  }
+</style>

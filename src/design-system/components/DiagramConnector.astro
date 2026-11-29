@@ -1,0 +1,48 @@
+---
+interface Props {
+  /** Connector direction. */
+  direction?: 'down' | 'right';
+  /** Optional label, such as the protocol between two nodes. */
+  label?: string;
+}
+
+const { direction = 'down', label } = Astro.props;
+---
+
+<div class="connector" data-direction={direction} aria-hidden={label ? undefined : 'true'}>
+  <span class="line"></span>
+  {label && <span class="label">{label}</span>}
+</div>
+
+<style>
+  .connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    color: var(--color-text-muted);
+  }
+
+  .line {
+    background-color: var(--color-border-strong);
+  }
+
+  [data-direction='down'] {
+    min-height: var(--space-lg);
+  }
+
+  [data-direction='down'] .line {
+    align-self: stretch;
+    width: var(--border-width);
+  }
+
+  [data-direction='right'] .line {
+    width: var(--space-lg);
+    height: var(--border-width);
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-2xs);
+  }
+</style>

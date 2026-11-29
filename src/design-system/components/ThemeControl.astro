@@ -1,0 +1,205 @@
+---
+import { colorModes, palettes } from '../theme/theme-config';
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'theme-settings' } = Astro.props;
+const modeIcons: Record<(typeof colorModes)[number]['id'], IconName> = {
+  system: 'monitor',
+  light: 'sun',
+  dark: 'moon',
+};
+---
+
+<theme-control class="theme-control">
+  <button type="button" class="trigger" popovertarget={id} aria-label="Theme settings">
+    <Icon name="palette" size="md" />
+  </button>
+  <div id={id} popover class="panel">
+    <fieldset class="group">
+      <legend class="legend">Color mode</legend>
+      <div class="options">
+        {colorModes.map((mode) => (
+          <label class="option">
+            <input type="radio" name={`${id}-mode`} value={mode.id} data-setting="mode" />
+            <Icon name={modeIcons[mode.id]} size="sm" />
+            <span>{mode.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset class="group">
+      <legend class="legend">Palette</legend>
+      <div class="options">
+        {palettes.map((palette) => (
+          <label class="option">
+            <input type="radio" name={`${id}-palette`} value={palette.id} data-setting="palette" />
+            <span class="swatch" data-palette={palette.id} aria-hidden="true" />
+            <span>{palette.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+</theme-control>
+
+<script>
+  import { isColorMode, isPaletteId } from '../theme/theme-config';
+  import {
+    applyThemePreference,
+    getThemeStorage,
+    readThemePreference,
+    saveThemePreference,
+  } from '../theme/theme-preference';
+
+  class ThemeControl extends HTMLElement {
+    connectedCallback(): void {
+      const storage = getThemeStorage();
+      const preference = readThemePreference(storage);
+      for (const input of this.querySelectorAll<HTMLInputElement>('input[data-setting]')) {
+        input.checked = input.value === preference[input.dataset.setting as 'mode' | 'palette'];
+      }
+      this.addEventListener('change', (event) => {
+        const input = event.target;
+        if (!(input instanceof HTMLInputElement)) return;
+        if (input.dataset.setting === 'mode' && isColorMode(input.value)) {
+          preference.mode = input.value;
+        } else if (input.dataset.setting === 'palette' && isPaletteId(input.value)) {
+          preference.palette = input.value;
+        }
+        applyThemePreference(document.documentElement, preference);
+        saveThemePreference(storage, preference);
+      });
+    }
+  }
+
+  customElements.define('theme-control', ThemeControl);
+</script>
+
+<style>
+  /* The control needs JavaScript, so it stays hidden until the element is defined. */
+  theme-control:not(:defined) {
+    display: none;
+  }
+
+  .theme-control {
+    display: inline-flex;
+  }
+
+  .trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--target-size);
+    height: var(--target-size);
+    padding: 0;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    anchor-name: --theme-control;
+  }
+
+  .trigger:hover {
+    background-color: var(--color-surface-sunken);
+  }
+
+  .panel {
+    width: min(var(--column-sm), calc(100vw - 2 * var(--space-gutter)));
+    margin: 0;
+    padding: var(--space-md);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-md);
+    position: fixed;
+    inset: auto;
+    inset-block-start: var(--space-4xl);
+    inset-inline-end: var(--space-gutter);
+  }
+
+  @supports (position-anchor: --theme-control) {
+    .panel {
+      position-anchor: --theme-control;
+      inset-block-start: calc(anchor(bottom) + var(--space-xs));
+      inset-inline-end: anchor(right);
+      position-try-fallbacks: flip-inline;
+    }
+  }
+
+  .group {
+    padding: 0;
+    border: 0;
+  }
+
+  .group + .group {
+    margin-block-start: var(--space-md);
+  }
+
+  .legend {
+    margin-block-end: var(--space-xs);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-2xs);
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: var(--target-size);
+    padding-inline: var(--space-sm);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+  }
+
+  .option:hover {
+    background-color: var(--color-surface-sunken);
+  }
+
+  .option:has(input:checked) {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent-text);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .option:has(input:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: calc(-1 * var(--focus-ring-width));
+  }
+
+  /* The radio covers its whole option, so clicking anywhere on it selects it. */
+  .option {
+    position: relative;
+  }
+
+  .option input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .swatch {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--color-accent) 50%, var(--color-bg) 50%);
+    box-shadow: 0 0 0 var(--border-width) var(--color-border-strong);
+  }
+</style>

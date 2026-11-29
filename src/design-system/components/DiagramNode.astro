@@ -1,0 +1,60 @@
+---
+interface Props {
+  title: string;
+  detail?: string;
+  /** Step number or short label shown above the title. */
+  step?: string;
+  /** `primary` highlights the core component; `human` marks a human-in-the-loop step with a dashed border. */
+  emphasis?: 'default' | 'primary' | 'human';
+  as?: 'div' | 'li';
+}
+
+const { title, detail, step, emphasis = 'default', as: Tag = 'div' } = Astro.props;
+---
+
+<Tag class="node" data-emphasis={emphasis}>
+  {step && <span class="step">{step}</span>}
+  <span class="title">{title}</span>
+  {detail && <span class="detail">{detail}</span>}
+</Tag>
+
+<style>
+  .node {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    padding: var(--space-sm) var(--space-md);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    list-style: none;
+  }
+
+  [data-emphasis='primary'] {
+    border-width: var(--border-width-strong);
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
+  }
+
+  [data-emphasis='human'] {
+    border-style: dashed;
+  }
+
+  .step {
+    color: var(--color-accent-text);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-2xs);
+  }
+
+  .title {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .detail {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-2xs);
+    line-height: var(--line-height-normal);
+  }
+</style>
