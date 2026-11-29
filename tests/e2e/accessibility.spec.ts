@@ -6,7 +6,7 @@ const projectSlugs = readdirSync(new URL('../../src/content/projects/', import.m
   .filter((file) => file.endsWith('.md'))
   .map((file) => file.replace(/\.md$/, ''));
 
-const pages = ['/', '/work', ...projectSlugs.map((slug) => `/work/${slug}`)];
+const pages = ['/', '/work', '/about', '/404', ...projectSlugs.map((slug) => `/work/${slug}`)];
 
 for (const path of pages) {
   test(`${path} has no accessibility violations`, async ({ page }) => {

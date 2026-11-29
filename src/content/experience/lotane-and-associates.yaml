@@ -4,14 +4,14 @@ location: Cocoa, FL
 start: 2024-02
 end: present
 summary: >-
-  Most of my work is software, cloud, and AI engineering for a law firm: retrieval-augmented
-  assistants, serverless applications, integrations, and the AWS accounts they run in.
+  Software, cloud, and AI engineering for a law firm: retrieval-augmented assistants, serverless
+  applications, integrations, and the AWS accounts they run in.
 highlights:
   - Built retrieval-augmented assistants on Amazon Bedrock Agents and Knowledge Bases, including agent tools and a supervisor escalation flow.
   - Architected and deployed full-stack serverless applications with AWS CDK in TypeScript and Lambda in Python, released through GitHub Actions with automatic test deploys and manual prod deploys.
   - Built the data integration for an AWS Connect call center handling 15,000+ daily contacts with regulatory compliance.
   - Secured APIs with Cognito and Microsoft Entra ID OAuth 2, and manage least-privilege IAM, KMS keys, and centralized logging across 5+ AWS accounts.
   - Designed relational databases and delivered dashboards and reports in Power BI, Grafana, and SSRS.
-  - Drafted cybersecurity policies and maintain HIPAA security guidelines, and am working with a vendor toward SOC 2 compliance.
+  - Drafted cybersecurity policies and maintain HIPAA security guidelines, and am working with a vendor toward SOC 2 compliance.
   - Trained the whole firm, including attorneys and executives, on a new software platform, with documentation, quizzes, and one-on-one sessions.
 showOnHome: true
