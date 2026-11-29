@@ -1,0 +1,35 @@
+import { projectAreas, type Project } from '../content/schemas';
+
+export const areaLabels: Record<(typeof projectAreas)[number], string> = {
+  ai: 'AI and RAG',
+  cloud: 'Cloud and infrastructure',
+  security: 'Identity and security',
+  data: 'Data',
+  hardware: 'Hardware and networking',
+};
+
+export const kindLabels: Record<Project['kind'], string> = {
+  work: 'Professional',
+  personal: 'Personal',
+};
+
+interface Sortable {
+  id: string;
+  data: Pick<Project, 'order' | 'featured'>;
+}
+
+/** Featured projects first, then by `order`, then by id so the result is stable. */
+export function sortProjects<T extends Sortable>(projects: readonly T[]): T[] {
+  return [...projects].sort(
+    (first, second) =>
+      Number(second.data.featured) - Number(first.data.featured) ||
+      first.data.order - second.data.order ||
+      first.id.localeCompare(second.id),
+  );
+}
+
+/** Areas that at least one project uses, in the order they are declared. */
+export function usedAreas(projects: readonly { data: Pick<Project, 'areas'> }[]) {
+  const used = new Set(projects.flatMap((project) => project.data.areas));
+  return projectAreas.filter((area) => used.has(area));
+}
