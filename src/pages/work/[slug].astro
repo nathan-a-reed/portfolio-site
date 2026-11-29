@@ -1,12 +1,13 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
 import { Button, Callout, Cluster } from '@design-system/index';
 import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
 import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
-import { areaLabels, kindLabels, sortProjects } from '../../lib/projects';
+import { areaLabels, kindLabels } from '../../lib/projects';
+import { getPublishedProjects } from '../../lib/published-projects';
 
 export async function getStaticPaths() {
-  const projects = sortProjects(await getCollection('projects'));
+  const projects = await getPublishedProjects();
   return projects.map((project, index) => ({
     params: { slug: project.id },
     props: { project, previous: projects[index - 1], next: projects[index + 1] },
