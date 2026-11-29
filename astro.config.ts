@@ -1,9 +1,15 @@
+import sitemap from '@astrojs/sitemap';
 import { defineConfig, envField } from 'astro/config';
 
 export default defineConfig({
   site: 'https://nathanreed.dev',
   output: 'static',
   trailingSlash: 'never',
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/styleguide'),
+    }),
+  ],
   build: {
     // Pages are written as `/about.html`, which CloudFront serves for `/about`.
     format: 'file',

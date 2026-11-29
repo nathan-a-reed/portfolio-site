@@ -1,0 +1,229 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { Cluster, Container, Link, Prose, Section, Stack, Tag } from '@design-system/index';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  summary: string;
+  /** Labels shown above the title, such as the project kind and areas. */
+  labels: readonly { text: string; variant: 'solid' | 'soft' | 'outline' }[];
+  facts: readonly { label: string; value: string }[];
+  stack: readonly string[];
+  headings: readonly MarkdownHeading[];
+  previous?: { href: string; title: string } | undefined;
+  next?: { href: string; title: string } | undefined;
+}
+
+const { title, summary, labels, facts, stack, headings, previous, next } = Astro.props;
+const sections = headings.filter((heading) => heading.depth === 2);
+---
+
+<BaseLayout title={title} description={summary} type="article">
+  <Section tone="pattern" divider="bottom" space="md">
+    <Stack gap="lg">
+      <nav aria-label="Breadcrumb" class="breadcrumb">
+        <ol role="list">
+          <li>
+            <a href="/work">Work</a>
+          </li>
+          <li aria-current="page">{title}</li>
+        </ol>
+      </nav>
+      <Cluster gap="xs">
+        {labels.map((label) => (
+          <Tag variant={label.variant}>{label.text}</Tag>
+        ))}
+      </Cluster>
+      <h1 class="title">{title}</h1>
+      <p class="summary">{summary}</p>
+      <dl class="facts">
+        {facts.map((fact) => (
+          <div class="fact">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </Stack>
+  </Section>
+
+  <Container>
+    <div class="body">
+      {sections.length > 1 && (
+        <nav aria-labelledby="toc-heading" class="toc">
+          <h2 id="toc-heading" class="toc-heading">
+            On this page
+          </h2>
+          <ol role="list">
+            {sections.map((heading) => (
+              <li>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <article class="article">
+        <Stack gap="2xl">
+          <slot name="before" />
+          <Prose>
+            <slot />
+          </Prose>
+          <Stack gap="xs">
+            <h2 class="stack-heading">Stack</h2>
+            <Cluster gap="xs" as="ul" role="list" aria-label="Technologies">
+              {stack.map((item) => (
+                <Tag variant="code" as="li">
+                  {item}
+                </Tag>
+              ))}
+            </Cluster>
+          </Stack>
+          {(previous ?? next) && (
+            <nav aria-label="More projects" class="pager">
+              {previous && (
+                <Link href={previous.href} variant="quiet">
+                  ← {previous.title}
+                </Link>
+              )}
+              {next && (
+                <Link href={next.href} variant="quiet" class="pager-next">
+                  {next.title} →
+                </Link>
+              )}
+            </nav>
+          )}
+        </Stack>
+      </article>
+    </div>
+  </Container>
+</BaseLayout>
+
+<style>
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+  }
+
+  .breadcrumb li + li::before {
+    content: '/';
+    margin-inline-end: var(--space-xs);
+  }
+
+  .title {
+    max-width: var(--width-prose);
+    font-size: var(--font-size-5xl);
+  }
+
+  .summary {
+    max-width: var(--width-prose);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-normal);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--column-xs), 100%), 1fr));
+    gap: var(--border-width);
+    overflow: hidden;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-border);
+  }
+
+  .fact {
+    padding: var(--space-md) var(--space-lg);
+    background-color: var(--color-surface);
+  }
+
+  .fact dt {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-2xs);
+  }
+
+  .fact dd {
+    margin-block-start: var(--space-2xs);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xl);
+    padding-block: var(--space-3xl);
+  }
+
+  .toc {
+    flex: 1 1 var(--column-xs);
+    align-self: flex-start;
+  }
+
+  @media (min-width: 60rem) {
+    .toc {
+      position: sticky;
+      inset-block-start: var(--space-xl);
+    }
+  }
+
+  .toc-heading {
+    margin-block-end: var(--space-sm);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .toc ol {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    font-size: var(--font-size-sm);
+  }
+
+  .toc a {
+    display: block;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    background-color: var(--color-surface-sunken);
+    color: var(--color-text);
+  }
+
+  .article {
+    flex: 999 1 var(--column-lg);
+    min-width: 0;
+    max-width: var(--width-prose);
+  }
+
+  .stack-heading {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-block-start: var(--space-xl);
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  .pager :global(.pager-next) {
+    margin-inline-start: auto;
+  }
+</style>

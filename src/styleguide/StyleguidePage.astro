@@ -1,12 +1,9 @@
 ---
-import '@design-system/styles';
-import themeInitUrl from '@design-system/theme/theme-init.js?url&no-inline';
 import {
   Button,
   Callout,
   Card,
   Cluster,
-  Container,
   DiagramConnector,
   DiagramNode,
   Figure,
@@ -16,12 +13,10 @@ import {
   Prose,
   Section,
   SectionHeader,
-  SkipLink,
   Stack,
   StatList,
   StatusBadge,
   Tag,
-  ThemeControl,
   Timeline,
   TimelineItem,
   VisuallyHidden,
@@ -29,6 +24,7 @@ import {
   palettes,
 } from '@design-system/index';
 import { icons, type IconName } from '@design-system/components/icons';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import ScaleSamples from './ScaleSamples.astro';
 import TokenSwatches from './TokenSwatches.astro';
 
@@ -36,240 +32,207 @@ const iconNames = Object.keys(icons) as IconName[];
 const previewModes = colorModes.filter((mode) => mode.id !== 'system');
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="robots" content="noindex" />
-    <script is:inline src={themeInitUrl}></script>
-    <title>Styleguide</title>
-  </head>
-  <body>
-    <SkipLink />
-    <header class="masthead">
-      <Container>
-        <Cluster justify="between">
-          <p class="wordmark">Design system</p>
-          <ThemeControl />
-        </Cluster>
-      </Container>
-    </header>
+<BaseLayout
+  title="Styleguide"
+  description="Every token, component, and variant in the design system."
+  noindex
+>
+  <Section tone="pattern" divider="bottom" space="md">
+    <SectionHeader
+      level={1}
+      size="lg"
+      eyebrow="Styleguide"
+      title="Tokens and components"
+      description="Every token, component, and variant in the design system. This page is built for development and test only."
+    />
+  </Section>
 
-    <main id="main">
-      <Section tone="pattern" divider="bottom" space="md">
-        <SectionHeader
-          level={1}
-          size="lg"
-          eyebrow="Styleguide"
-          title="Tokens and components"
-          description="Every token, component, and variant in the design system. This page is built for development and test only."
-        />
-      </Section>
-
-      <Section aria-labelledby="palettes">
-        <Stack gap="xl">
-          <SectionHeader id="palettes" eyebrow="01 / Palettes" title="Palettes and modes" />
-          <Grid min="xs" gap="md">
-            {palettes.flatMap((palette) =>
-              previewModes.map((mode) => (
-                <div class="preview" data-palette={palette.id} data-mode={mode.id}>
-                  <p class="preview-name">
-                    {palette.label} · {mode.label}
-                  </p>
-                  <p class="preview-text">Body text and a muted line.</p>
-                  <Cluster gap="xs">
-                    <Tag variant="soft">Accent</Tag>
-                    <Button size="md">Primary</Button>
-                  </Cluster>
-                </div>
-              )),
-            )}
-          </Grid>
-          <TokenSwatches />
-        </Stack>
-      </Section>
-
-      <Section tone="surface" divider="both" aria-labelledby="foundations">
-        <Stack gap="xl">
-          <SectionHeader
-            id="foundations"
-            eyebrow="02 / Foundations"
-            title="Type, space, and radius"
-          />
-          <ScaleSamples />
-        </Stack>
-      </Section>
-
-      <Section aria-labelledby="actions">
-        <Stack gap="xl">
-          <SectionHeader id="actions" eyebrow="03 / Actions" title="Buttons and links" />
-          <Cluster gap="md">
-            <Button>Primary</Button>
-            <Button variant="secondary">Secondary</Button>
-            <Button variant="ghost">Ghost</Button>
-            <Button href="#actions" icon="arrow-right">
-              Link button
-            </Button>
-            <Button size="lg" icon="file" iconPosition="start" variant="secondary">
-              Large with icon
-            </Button>
-          </Cluster>
-          <Cluster gap="lg">
-            <Link href="#actions">Default link</Link>
-            <Link href="#actions" variant="arrow">
-              Arrow link
-            </Link>
-            <Link href="#actions" variant="quiet">
-              Quiet link
-            </Link>
-            <Link href="https://example.com" external>
-              External link
-            </Link>
-          </Cluster>
-        </Stack>
-      </Section>
-
-      <Section tone="sunken" divider="both" aria-labelledby="labels">
-        <Stack gap="xl">
-          <SectionHeader id="labels" eyebrow="04 / Labels" title="Tags, status, and icons" />
-          <Cluster gap="sm">
-            <Tag>Outline</Tag>
-            <Tag variant="soft">Soft</Tag>
-            <Tag variant="solid">Solid</Tag>
-            <Tag variant="code">Code</Tag>
-          </Cluster>
-          <Cluster gap="lg">
-            <StatusBadge status="planning" />
-            <StatusBadge status="in-progress" />
-            <StatusBadge status="live" />
-          </Cluster>
-          <Cluster gap="md">
-            {iconNames.map((name) => (
-              <Icon name={name} label={name} />
-            ))}
-          </Cluster>
-        </Stack>
-      </Section>
-
-      <Section aria-labelledby="content">
-        <Stack gap="xl">
-          <SectionHeader
-            id="content"
-            eyebrow="05 / Content"
-            title="Cards, callouts, and prose"
-            description="Section headers take an eyebrow, a title, a description, and optional actions."
-          >
-            <Button slot="actions" variant="secondary" icon="arrow-right">
-              Action
-            </Button>
-          </SectionHeader>
-          <Grid min="sm">
-            <Card>
-              <Cluster justify="between">
-                <Tag>Personal</Tag>
-                <StatusBadge status="planning" />
+  <Section aria-labelledby="palettes">
+    <Stack gap="xl">
+      <SectionHeader id="palettes" eyebrow="01 / Palettes" title="Palettes and modes" />
+      <Grid min="xs" gap="md">
+        {palettes.flatMap((palette) =>
+          previewModes.map((mode) => (
+            <div class="preview" data-palette={palette.id} data-mode={mode.id}>
+              <p class="preview-name">
+                {palette.label} · {mode.label}
+              </p>
+              <p class="preview-text">Body text and a muted line.</p>
+              <Cluster gap="xs">
+                <Tag variant="soft">Accent</Tag>
+                <Button size="md">Primary</Button>
               </Cluster>
-              <h3>Card title</h3>
-              <p>Medium padding on the raised surface.</p>
-              <Link href="#content" variant="arrow">
-                Read more
-              </Link>
-            </Card>
-            <Card padding="lg">
-              <h3>Large padding</h3>
-              <p>For featured content.</p>
-            </Card>
-            <Card tone="sunken">
-              <h3>Sunken tone</h3>
-              <p>For secondary content.</p>
-            </Card>
-          </Grid>
-          <Callout icon="lock">
-            Built for an employer, so the code is private. This is the neutral callout.
-          </Callout>
-          <Callout tone="accent" title="Accent callout">
-            With a title and the accent tone.
-          </Callout>
-          <Prose>
-            <h2>Prose heading</h2>
-            <p>
-              Prose sets the rhythm for long-form text: paragraph spacing, headings, lists, and
-              <code>inline code</code>. It keeps lines at a readable length.
-            </p>
-            <ul>
-              <li>First list item</li>
-              <li>Second list item</li>
-            </ul>
-            <blockquote>A quotation, set off with a rule.</blockquote>
-          </Prose>
-        </Stack>
-      </Section>
+            </div>
+          )),
+        )}
+      </Grid>
+      <TokenSwatches />
+    </Stack>
+  </Section>
 
-      <Section tone="surface" divider="both" aria-labelledby="data">
-        <Stack gap="xl">
-          <SectionHeader id="data" eyebrow="06 / Data" title="Figures, timeline, and diagrams" />
-          <StatList
-            aria-label="Example figures"
-            items={[
-              { value: '15,000+', label: 'Daily contacts' },
-              { value: '50+', label: 'Secured endpoints' },
-              { value: '5+', label: 'AWS accounts' },
-            ]}
-          />
-          <Timeline aria-label="Example timeline">
-            <TimelineItem period="2024 – present" title="Current role" subtitle="Company · City">
-              <ul>
-                <li>First highlight.</li>
-                <li>Second highlight.</li>
-              </ul>
-            </TimelineItem>
-            <TimelineItem period="2020 – 2022" title="Earlier role" subtitle="Company" />
-          </Timeline>
-          <Figure caption="Solid borders are automated steps; dashed borders involve a person.">
-            <Stack gap="none">
-              <Grid min="xs" gap="sm">
-                <DiagramNode title="Client" detail="React" />
-                <DiagramNode title="Stream" detail="WebSockets" />
-              </Grid>
-              <DiagramConnector />
-              <DiagramNode title="Agent" detail="prompts · tools" emphasis="primary" step="2" />
-              <DiagramConnector label="escalates" />
-              <DiagramNode title="Reviewer" detail="human in the loop" emphasis="human" />
-            </Stack>
-          </Figure>
-        </Stack>
-      </Section>
+  <Section tone="surface" divider="both" aria-labelledby="foundations">
+    <Stack gap="xl">
+      <SectionHeader id="foundations" eyebrow="02 / Foundations" title="Type, space, and radius" />
+      <ScaleSamples />
+    </Stack>
+  </Section>
 
-      <Section tone="inverse" aria-labelledby="inverse">
-        <Stack gap="lg">
-          <h2 id="inverse">Inverse band</h2>
-          <p>
-            Text, <a href="#inverse">links</a>, and buttons on an inverted surface.
-          </p>
-          <Cluster>
-            <Button>Primary</Button>
-            <Button variant="secondary">Secondary</Button>
+  <Section aria-labelledby="actions">
+    <Stack gap="xl">
+      <SectionHeader id="actions" eyebrow="03 / Actions" title="Buttons and links" />
+      <Cluster gap="md">
+        <Button>Primary</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button href="#actions" icon="arrow-right">
+          Link button
+        </Button>
+        <Button size="lg" icon="file" iconPosition="start" variant="secondary">
+          Large with icon
+        </Button>
+      </Cluster>
+      <Cluster gap="lg">
+        <Link href="#actions">Default link</Link>
+        <Link href="#actions" variant="arrow">
+          Arrow link
+        </Link>
+        <Link href="#actions" variant="quiet">
+          Quiet link
+        </Link>
+        <Link href="https://example.com" external>
+          External link
+        </Link>
+      </Cluster>
+    </Stack>
+  </Section>
+
+  <Section tone="sunken" divider="both" aria-labelledby="labels">
+    <Stack gap="xl">
+      <SectionHeader id="labels" eyebrow="04 / Labels" title="Tags, status, and icons" />
+      <Cluster gap="sm">
+        <Tag>Outline</Tag>
+        <Tag variant="soft">Soft</Tag>
+        <Tag variant="solid">Solid</Tag>
+        <Tag variant="code">Code</Tag>
+      </Cluster>
+      <Cluster gap="lg">
+        <StatusBadge status="planning" />
+        <StatusBadge status="in-progress" />
+        <StatusBadge status="live" />
+      </Cluster>
+      <Cluster gap="md">
+        {iconNames.map((name) => (
+          <Icon name={name} label={name} />
+        ))}
+      </Cluster>
+    </Stack>
+  </Section>
+
+  <Section aria-labelledby="content">
+    <Stack gap="xl">
+      <SectionHeader
+        id="content"
+        eyebrow="05 / Content"
+        title="Cards, callouts, and prose"
+        description="Section headers take an eyebrow, a title, a description, and optional actions."
+      >
+        <Button slot="actions" variant="secondary" icon="arrow-right">
+          Action
+        </Button>
+      </SectionHeader>
+      <Grid min="sm">
+        <Card>
+          <Cluster justify="between">
+            <Tag>Personal</Tag>
+            <StatusBadge status="planning" />
           </Cluster>
-          <VisuallyHidden>This text is only announced by screen readers.</VisuallyHidden>
+          <h3>Card title</h3>
+          <p>Medium padding on the raised surface.</p>
+          <Link href="#content" variant="arrow">
+            Read more
+          </Link>
+        </Card>
+        <Card padding="lg">
+          <h3>Large padding</h3>
+          <p>For featured content.</p>
+        </Card>
+        <Card tone="sunken">
+          <h3>Sunken tone</h3>
+          <p>For secondary content.</p>
+        </Card>
+      </Grid>
+      <Callout icon="lock">
+        Built for an employer, so the code is private. This is the neutral callout.
+      </Callout>
+      <Callout tone="accent" title="Accent callout">
+        With a title and the accent tone.
+      </Callout>
+      <Prose>
+        <h2>Prose heading</h2>
+        <p>
+          Prose sets the rhythm for long-form text: paragraph spacing, headings, lists, and
+          <code>inline code</code>. It keeps lines at a readable length.
+        </p>
+        <ul>
+          <li>First list item</li>
+          <li>Second list item</li>
+        </ul>
+        <blockquote>A quotation, set off with a rule.</blockquote>
+      </Prose>
+    </Stack>
+  </Section>
+
+  <Section tone="surface" divider="both" aria-labelledby="data">
+    <Stack gap="xl">
+      <SectionHeader id="data" eyebrow="06 / Data" title="Figures, timeline, and diagrams" />
+      <StatList
+        aria-label="Example figures"
+        items={[
+          { value: '15,000+', label: 'Daily contacts' },
+          { value: '50+', label: 'Secured endpoints' },
+          { value: '5+', label: 'AWS accounts' },
+        ]}
+      />
+      <Timeline aria-label="Example timeline">
+        <TimelineItem period="2024 – present" title="Current role" subtitle="Company · City">
+          <ul>
+            <li>First highlight.</li>
+            <li>Second highlight.</li>
+          </ul>
+        </TimelineItem>
+        <TimelineItem period="2020 – 2022" title="Earlier role" subtitle="Company" />
+      </Timeline>
+      <Figure caption="Solid borders are automated steps; dashed borders involve a person.">
+        <Stack gap="none">
+          <Grid min="xs" gap="sm">
+            <DiagramNode title="Client" detail="React" />
+            <DiagramNode title="Stream" detail="WebSockets" />
+          </Grid>
+          <DiagramConnector />
+          <DiagramNode title="Agent" detail="prompts · tools" emphasis="primary" step="2" />
+          <DiagramConnector label="escalates" />
+          <DiagramNode title="Reviewer" detail="human in the loop" emphasis="human" />
         </Stack>
-      </Section>
-    </main>
-  </body>
-</html>
+      </Figure>
+    </Stack>
+  </Section>
+
+  <Section tone="inverse" aria-labelledby="inverse">
+    <Stack gap="lg">
+      <h2 id="inverse">Inverse band</h2>
+      <p>
+        Text, <a href="#inverse">links</a>, and buttons on an inverted surface.
+      </p>
+      <Cluster>
+        <Button>Primary</Button>
+        <Button variant="secondary">Secondary</Button>
+      </Cluster>
+      <VisuallyHidden>This text is only announced by screen readers.</VisuallyHidden>
+    </Stack>
+  </Section>
+</BaseLayout>
 
 <style>
-  .masthead {
-    padding-block: var(--space-sm);
-    border-block-end: var(--border-width) solid var(--color-border);
-  }
-
-  .wordmark {
-    font-family: var(--font-mono);
-    font-size: var(--font-size-sm);
-  }
-
   .preview {
     display: flex;
     flex-direction: column;

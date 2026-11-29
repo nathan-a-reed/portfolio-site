@@ -1,0 +1,29 @@
+---
+import { Section, SectionHeader } from '@design-system/index';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Visible page heading; defaults to the title. */
+  heading?: string;
+  eyebrow?: string;
+  intro?: string;
+  type?: 'website' | 'article' | 'profile';
+}
+
+const { title, description, heading, eyebrow, intro, type = 'website' } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} type={type}>
+  <Section tone="pattern" divider="bottom" space="md">
+    <SectionHeader
+      level={1}
+      size="lg"
+      title={heading ?? title}
+      {...(eyebrow ? { eyebrow } : {})}
+      {...(intro ? { description: intro } : {})}
+    />
+  </Section>
+  <slot />
+</BaseLayout>

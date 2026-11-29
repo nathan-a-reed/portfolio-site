@@ -1,0 +1,45 @@
+---
+import { site } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Keeps the page out of search results. */
+  noindex?: boolean;
+  type?: 'website' | 'article' | 'profile';
+}
+
+const { title, description, noindex = false, type = 'website' } = Astro.props;
+
+if (!Astro.site) throw new Error('`site` must be set in astro.config.ts');
+const canonical = new URL(
+  Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'),
+  Astro.site,
+);
+const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+
+const sameAs = Object.values(site.links).filter((link): link is string => Boolean(link));
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.jobTitle,
+  url: Astro.site.href,
+  email: `mailto:${site.email}`,
+  ...(sameAs.length > 0 ? { sameAs } : {}),
+};
+// Escaped so the JSON cannot close the script element.
+const structuredData = JSON.stringify(person).replace(/</g, '\\u003c');
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical.href} />
+{noindex && <meta name="robots" content="noindex" />}
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical.href} />
+<meta name="twitter:card" content="summary" />
+<script is:inline type="application/ld+json" set:html={structuredData} />

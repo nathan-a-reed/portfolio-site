@@ -15,7 +15,7 @@ export interface SiteProfile {
   capabilities: readonly { title: string; items: readonly string[] }[];
 }
 
-export const site = {
+export const site: SiteProfile = {
   name: 'Nathan Reed',
   jobTitle: 'Software Engineer',
   headline:
@@ -82,4 +82,4 @@ export const site = {
       ],
     },
   ],
-} as const satisfies SiteProfile;
+};
