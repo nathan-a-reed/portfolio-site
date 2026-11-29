@@ -1,0 +1,113 @@
+---
+import type { ProjectFilter } from '../lib/projects';
+
+interface Props {
+  options: readonly { value: ProjectFilter; label: string }[];
+  /** Number of projects, announced when the filter changes. */
+  total: number;
+}
+
+const { options, total } = Astro.props;
+---
+
+<project-filter class="project-filter" data-total={total}>
+  <div role="group" aria-label="Filter projects" class="options">
+    {options.map((option) => (
+      <button
+        type="button"
+        class="option"
+        data-filter={option.value}
+        aria-pressed={option.value === 'all' ? 'true' : 'false'}
+      >
+        {option.label}
+      </button>
+    ))}
+  </div>
+  <p class="status" role="status" aria-live="polite"></p>
+  <slot />
+</project-filter>
+
+<script>
+  import { matchesFilter, type ProjectArea, type ProjectFilter } from '../lib/projects';
+
+  class ProjectFilterElement extends HTMLElement {
+    connectedCallback(): void {
+      this.addEventListener('click', (event) => {
+        const button = (event.target as Element).closest<HTMLButtonElement>('button[data-filter]');
+        if (button) this.apply(button.dataset.filter as ProjectFilter);
+      });
+    }
+
+    private apply(filter: ProjectFilter): void {
+      for (const button of this.querySelectorAll<HTMLButtonElement>('button[data-filter]')) {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+      }
+      let shown = 0;
+      for (const item of this.querySelectorAll<HTMLElement>('[data-project-kind]')) {
+        const visible = matchesFilter(
+          {
+            kind: item.dataset.projectKind as 'work' | 'personal',
+            areas: (item.dataset.projectAreas ?? '').split(' ') as ProjectArea[],
+          },
+          filter,
+        );
+        item.hidden = !visible;
+        if (visible) shown += 1;
+      }
+      const status = this.querySelector('[role="status"]');
+      if (status)
+        status.textContent = `Showing ${String(shown)} of ${this.dataset.total ?? ''} projects`;
+    }
+  }
+
+  customElements.define('project-filter', ProjectFilterElement);
+</script>
+
+<style>
+  .project-filter {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  /* Filtering needs JavaScript; without it every project is listed and the buttons stay hidden. */
+  project-filter:not(:defined) .options {
+    display: none;
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .option {
+    min-height: var(--target-size);
+    padding-inline: var(--space-md);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .option:hover {
+    background-color: var(--color-surface-sunken);
+  }
+
+  .option[aria-pressed='true'] {
+    border-color: var(--color-text);
+    background-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .status:empty {
+    display: none;
+  }
+
+  .status {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Button, Callout, Cluster } from '@design-system/index';
+import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import { areaLabels, kindLabels, sortProjects } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = sortProjects(await getCollection('projects'));
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: { project, previous: projects[index - 1], next: projects[index + 1] },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  previous: CollectionEntry<'projects'> | undefined;
+  next: CollectionEntry<'projects'> | undefined;
+}
+
+const { project, previous, next } = Astro.props;
+const { data } = project;
+const { Content, headings } = await render(project);
+
+const statusLabels = { planning: 'Planning', 'in-progress': 'In progress', live: 'Live' } as const;
+const facts = [
+  ...(data.kind === 'work'
+    ? [
+        { label: 'Role', value: data.role },
+        { label: 'Context', value: data.employer },
+        ...(data.users ? [{ label: 'Users', value: data.users }] : []),
+      ]
+    : [
+        { label: 'Type', value: 'Personal project' },
+        ...(data.role ? [{ label: 'Role', value: data.role }] : []),
+      ]),
+  ...(data.status ? [{ label: 'Status', value: statusLabels[data.status] }] : []),
+  ...(data.timeline ? [{ label: 'Timeline', value: data.timeline }] : []),
+];
+const labels = [
+  { text: kindLabels[data.kind], variant: data.kind === 'work' ? 'solid' : 'outline' } as const,
+  ...data.areas.map((area) => ({ text: areaLabels[area], variant: 'soft' }) as const),
+];
+const link = (entry: CollectionEntry<'projects'> | undefined) =>
+  entry ? { href: `/work/${entry.id}`, title: entry.data.title } : undefined;
+---
+
+<CaseStudyLayout
+  title={data.title}
+  summary={data.summary}
+  labels={labels}
+  facts={facts}
+  stack={data.stack}
+  headings={headings}
+  previous={link(previous)}
+  next={link(next)}
+>
+  <Fragment slot="before">
+    {data.kind === 'work' ? (
+      <Callout icon="lock">
+        Built for my employer, so the code is private. This write-up describes the design at a high
+        level and contains no client data, firm documents, or security configuration.
+      </Callout>
+    ) : (
+      (data.repo ?? data.demo) && (
+        <Cluster gap="sm">
+          {data.repo && (
+            <Button href={data.repo} variant="secondary" icon="github" iconPosition="start">
+              Repository
+            </Button>
+          )}
+          {data.demo && (
+            <Button href={data.demo} icon="arrow-up-right">
+              Live demo
+            </Button>
+          )}
+        </Cluster>
+      )
+    )}
+    {data.diagram && (
+      <ArchitectureDiagram diagram={data.diagram} label={`${data.title} architecture`} />
+    )}
+  </Fragment>
+  <Content />
+</CaseStudyLayout>
