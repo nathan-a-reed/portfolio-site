@@ -1,7 +1,12 @@
+import { readdirSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/'];
+const projectSlugs = readdirSync(new URL('../../src/content/projects/', import.meta.url))
+  .filter((file) => file.endsWith('.md'))
+  .map((file) => file.replace(/\.md$/, ''));
+
+const pages = ['/', '/work', ...projectSlugs.map((slug) => `/work/${slug}`)];
 
 for (const path of pages) {
   test(`${path} has no accessibility violations`, async ({ page }) => {
