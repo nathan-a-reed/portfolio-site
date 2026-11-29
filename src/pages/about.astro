@@ -1,0 +1,112 @@
+---
+import { getCollection } from 'astro:content';
+import {
+  Card,
+  Grid,
+  Prose,
+  Section,
+  SectionHeader,
+  Stack,
+  Timeline,
+  TimelineItem,
+} from '@design-system/index';
+import { site } from '../config/site';
+import { Content as Biography } from '../content/pages/about.md';
+import PageLayout from '../layouts/PageLayout.astro';
+import { formatPeriod } from '../lib/period';
+
+const experience = (await getCollection('experience')).sort((first, second) =>
+  second.data.start.localeCompare(first.data.start),
+);
+---
+
+<PageLayout
+  title="About"
+  description={`About ${site.name}: background, experience, education, and skills.`}
+  eyebrow="About"
+  heading={`Hi, I'm ${site.name.split(' ')[0] ?? site.name}.`}
+  intro={site.headline}
+  type="profile"
+>
+  <Section aria-label="Biography">
+    <Prose size="lg">
+      <Biography />
+    </Prose>
+  </Section>
+
+  <Section tone="surface" divider="both" aria-labelledby="experience-heading">
+    <Stack gap="xl">
+      <SectionHeader id="experience-heading" eyebrow="Experience" title="Where I've worked" />
+      <Timeline aria-label="Experience">
+        {experience.map((role) => (
+          <TimelineItem
+            period={formatPeriod(role.data.start, role.data.end)}
+            title={role.data.role}
+            subtitle={[role.data.employer, role.data.location].filter(Boolean).join(' · ')}
+          >
+            {role.data.summary && <p class="role-summary">{role.data.summary}</p>}
+            {role.data.highlights.length > 0 && (
+              <ul>
+                {role.data.highlights.map((highlight) => (
+                  <li>{highlight}</li>
+                ))}
+              </ul>
+            )}
+          </TimelineItem>
+        ))}
+      </Timeline>
+    </Stack>
+  </Section>
+
+  <Section aria-labelledby="skills-heading">
+    <Stack gap="xl">
+      <SectionHeader id="skills-heading" eyebrow="Skills" title="What I work with" />
+      <Grid min="xs" gap="md" as="ul" role="list">
+        {site.capabilities.map((group) => (
+          <Card as="li">
+            <h3 class="group-title">{group.title}</h3>
+            <ul class="group-items">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </Card>
+        ))}
+      </Grid>
+    </Stack>
+  </Section>
+
+  <Section tone="sunken" divider="top" aria-labelledby="education-heading">
+    <Stack gap="lg">
+      <SectionHeader id="education-heading" eyebrow="Education" title={site.education.school} />
+      <p class="education">
+        {site.education.degree}, concentration in {site.education.concentration},{' '}
+        {site.education.year}
+      </p>
+    </Stack>
+  </Section>
+</PageLayout>
+
+<style>
+  .role-summary {
+    margin-block-end: var(--space-md);
+    color: var(--color-text-muted);
+  }
+
+  .group-title {
+    font-size: var(--font-size-md);
+  }
+
+  .group-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding-inline-start: var(--space-md);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .education {
+    font-size: var(--font-size-lg);
+  }
+</style>

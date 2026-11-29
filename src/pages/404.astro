@@ -1,0 +1,30 @@
+---
+import { Button, Cluster, Section, SectionHeader, Stack } from '@design-system/index';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you were looking for does not exist."
+  noindex
+>
+  <Section tone="pattern" divider="bottom">
+    <Stack gap="xl">
+      <SectionHeader
+        level={1}
+        size="lg"
+        eyebrow="404"
+        title="Page not found"
+        description="The page you were looking for does not exist or has moved."
+      />
+      <Cluster gap="sm">
+        <Button href="/" icon="arrow-left" iconPosition="start">
+          Home
+        </Button>
+        <Button href="/work" variant="secondary">
+          See my work
+        </Button>
+      </Cluster>
+    </Stack>
+  </Section>
+</BaseLayout>
