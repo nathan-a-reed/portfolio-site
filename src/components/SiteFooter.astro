@@ -1,0 +1,71 @@
+---
+import { Button, Cluster, Container, Section, Stack } from '@design-system/index';
+import { sourceRepository } from '../config/navigation';
+import { site } from '../config/site';
+
+const year = new Date().getFullYear();
+const profileLinks = [
+  { label: 'GitHub', href: site.links.github },
+  { label: 'LinkedIn', href: site.links.linkedin },
+].filter((link): link is { label: string; href: string } => Boolean(link.href));
+---
+
+<footer class="site-footer">
+  <Section tone="inverse" space="md" id="contact" aria-labelledby="contact-heading">
+    <Cluster justify="between" align="center" gap="xl">
+      <Stack gap="xs" class="contact-text">
+        <h2 id="contact-heading" class="contact-title">
+          Hiring for AI or platform engineering?
+        </h2>
+        <p class="contact-body">
+          I'm open to software engineering roles building RAG, agent, and cloud systems.
+        </p>
+      </Stack>
+      <Cluster gap="sm">
+        <Button href={`mailto:${site.email}`} icon="mail" iconPosition="start">
+          {site.email}
+        </Button>
+        {profileLinks.map((link) => (
+          <Button href={link.href} variant="secondary">
+            {link.label}
+          </Button>
+        ))}
+      </Cluster>
+    </Cluster>
+  </Section>
+  <Container>
+    <Cluster justify="between" gap="sm" class="legal">
+      <p>
+        © {year} {site.name}
+      </p>
+      <p>
+        Built with Astro. <a href={sourceRepository}>Source on GitHub</a>
+      </p>
+    </Cluster>
+  </Container>
+</footer>
+
+<style>
+  .site-footer {
+    margin-block-start: var(--space-section);
+  }
+
+  .site-footer :global(.contact-text) {
+    max-width: var(--width-narrow);
+  }
+
+  .contact-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .contact-body {
+    color: var(--color-inverse-text-muted);
+    font-size: var(--font-size-lg);
+  }
+
+  .site-footer :global(.legal) {
+    padding-block: var(--space-lg);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+  }
+</style>

@@ -1,0 +1,91 @@
+---
+import { Cluster, Container, ThemeControl } from '@design-system/index';
+import { primaryNavigation } from '../config/navigation';
+import { site } from '../config/site';
+import { isCurrentPath } from '../lib/navigation';
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <Container>
+    <Cluster justify="between" gap="sm">
+      <a class="wordmark" href="/">
+        <span class="name">{site.name.split(' ')[0]}</span>
+        <span class="dot" aria-hidden="true">
+          .
+        </span>
+        <span class="name">{site.name.split(' ').slice(1).join(' ')}</span>
+      </a>
+      <Cluster gap="2xs" as="nav" aria-label="Primary">
+        {primaryNavigation.map((item) => {
+          const current = isCurrentPath(pathname, item.href);
+          return (
+            <a class="nav-link" href={item.href} aria-current={current ? 'page' : undefined}>
+              {item.label}
+            </a>
+          );
+        })}
+        <span class="divider" aria-hidden="true"></span>
+        <ThemeControl />
+      </Cluster>
+    </Cluster>
+  </Container>
+</header>
+
+<style>
+  .site-header {
+    padding-block: var(--space-sm);
+    border-block-end: var(--border-width) solid var(--color-border);
+    background-color: var(--color-bg);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    text-transform: lowercase;
+  }
+
+  .wordmark:hover {
+    color: var(--color-text);
+  }
+
+  .dot {
+    color: var(--color-accent-text);
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    padding-inline: var(--space-sm);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    background-color: var(--color-surface-sunken);
+    color: var(--color-text);
+  }
+
+  .nav-link[aria-current='page'] {
+    background-color: var(--color-surface-sunken);
+    color: var(--color-text);
+  }
+
+  .divider {
+    width: var(--border-width);
+    height: var(--space-lg);
+    margin-inline: var(--space-2xs);
+    background-color: var(--color-border);
+  }
+</style>
