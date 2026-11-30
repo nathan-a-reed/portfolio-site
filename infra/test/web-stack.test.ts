@@ -93,6 +93,27 @@ describe('web stack', () => {
     expect(headerNames(prod)).not.toContain('X-Robots-Tag');
   });
 
+  it('requires credentials in test only, from a key value store', () => {
+    const functionCode = (template: Template) =>
+      JSON.stringify(
+        Object.values(template.findResources('AWS::CloudFront::Function')).map(
+          (resource) => (resource as { Properties: { FunctionCode: unknown } }).Properties,
+        ),
+      );
+
+    test.resourceCountIs('AWS::CloudFront::KeyValueStore', 1);
+    test.hasResourceProperties('AWS::CloudFront::Function', {
+      FunctionConfig: Match.objectLike({
+        Runtime: 'cloudfront-js-2.0',
+        KeyValueStoreAssociations: [Match.objectLike({ KeyValueStoreARN: Match.anyValue() })],
+      }),
+    });
+    expect(functionCode(test)).toContain('const credentialStore = cf.kvs(');
+
+    prod.resourceCountIs('AWS::CloudFront::KeyValueStore', 0);
+    expect(functionCode(prod)).not.toContain('credentialStore = cf.kvs(');
+  });
+
   it('serves the custom not-found page with a 404 status', () => {
     test.hasResourceProperties('AWS::CloudFront::Distribution', {
       DistributionConfig: Match.objectLike({

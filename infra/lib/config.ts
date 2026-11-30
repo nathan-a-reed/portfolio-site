@@ -10,6 +10,12 @@ export interface EnvironmentConfig {
   readonly noindex: boolean;
   /** Serve `www.<zone>` as well and redirect it to the apex. */
   readonly redirectWww: boolean;
+  /**
+   * Answer 401 to requests without HTTP basic credentials matching the hash in
+   * the stack's credential store. The hash is set outside CDK, so it never
+   * appears in source or templates.
+   */
+  readonly requireCredentials: boolean;
 }
 
 /** Foundation SSM parameters that describe the account's hosted zone. */
@@ -87,8 +93,8 @@ export function loadConfig(variables: Variables): PortfolioSiteConfig {
     region: 'us-east-1',
     accounts,
     environments: {
-      test: { retainBucket: false, noindex: true, redirectWww: false },
-      prod: { retainBucket: true, noindex: false, redirectWww: true },
+      test: { retainBucket: false, noindex: true, redirectWww: false, requireCredentials: true },
+      prod: { retainBucket: true, noindex: false, redirectWww: true, requireCredentials: false },
     },
     zoneParameters: {
       zoneId: '/foundation/dns/zone-id',

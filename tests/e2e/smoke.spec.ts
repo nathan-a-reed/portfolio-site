@@ -41,6 +41,17 @@ test.describe('smoke', { tag: '@smoke' }, () => {
     expect(headers['permissions-policy']).toBeTruthy();
   });
 
+  test('only the test environment requires credentials', async ({ baseURL }) => {
+    test.skip(!deployed, 'Credentials are checked by CloudFront');
+    // Plain fetch, because Playwright request contexts inherit the configured credentials.
+    const response = await fetch(new URL('/', baseURL), { redirect: 'manual' });
+    const isTest = new URL(baseURL ?? '').hostname.startsWith('test.');
+    expect(response.status).toBe(isTest ? 401 : 200);
+    if (isTest) {
+      expect(response.headers.get('www-authenticate')).toMatch(/^Basic /);
+    }
+  });
+
   test('only the test environment is marked noindex', async ({ request, baseURL }) => {
     test.skip(!deployed, 'Headers are set by CloudFront');
     const response = await request.get('/');
