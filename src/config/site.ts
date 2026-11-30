@@ -29,8 +29,8 @@ export const site: SiteProfile = {
     'Nathan Reed builds serverless applications, APIs, and integrations on AWS, along with the identity, CI/CD, and AI assistants built on them.',
   email: 'nathan@nathanreed.dev',
   location: 'Rockledge, FL',
-  // GitHub and LinkedIn profile URLs are added when ready; links render only when set.
-  links: {},
+  // The GitHub profile URL is added when ready; links render only when set.
+  links: { linkedin: 'https://www.linkedin.com/in/nathan-a-reed/' },
   aboutTeaser:
     'I work across the stack: the AWS accounts, identity, and pipelines underneath, Python services and React front ends, and the agents and prompts on top. I studied business analytics and information systems with a concentration in cyber security at the University of South Florida.',
   education: {
