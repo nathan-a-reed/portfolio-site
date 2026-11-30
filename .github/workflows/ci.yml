@@ -58,6 +58,15 @@ jobs:
           SITE_ENV: prod
       - name: Check that development pages are not in the prod build
         run: test ! -e dist/styleguide.html
+      - name: Check that planned projects are not in the prod build
+        run: |
+          for file in $(grep -l '^status: planning$' src/content/projects/*.md); do
+            page="dist/work/$(basename "$file" .md).html"
+            if [ -e "$page" ]; then
+              echo "::error::$page is a planned project and must not be in the prod build"
+              exit 1
+            fi
+          done
 
   e2e:
     name: End-to-end

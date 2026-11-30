@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { matchesFilter, sortProjects, usedAreas } from './projects';
+import { isPublished, matchesFilter, sortProjects, usedAreas } from './projects';
 
 const project = (id: string, featured: boolean, order: number) => ({
   id,
@@ -40,5 +40,26 @@ describe('matchesFilter', () => {
   it('matches by area', () => {
     expect(matchesFilter(project, 'cloud')).toBe(true);
     expect(matchesFilter(project, 'hardware')).toBe(false);
+  });
+});
+
+describe('isPublished', () => {
+  it('leaves planned projects out of prod', () => {
+    expect(isPublished({ status: 'planning' }, 'prod')).toBe(false);
+  });
+
+  it('keeps started and finished projects in prod', () => {
+    expect(isPublished({ status: 'in-progress' }, 'prod')).toBe(true);
+    expect(isPublished({ status: 'live' }, 'prod')).toBe(true);
+    expect(isPublished({ status: 'complete' }, 'prod')).toBe(true);
+  });
+
+  it('keeps work projects without a status in prod', () => {
+    expect(isPublished({}, 'prod')).toBe(true);
+  });
+
+  it('includes planned projects outside prod', () => {
+    expect(isPublished({ status: 'planning' }, 'test')).toBe(true);
+    expect(isPublished({ status: 'planning' }, 'development')).toBe(true);
   });
 });

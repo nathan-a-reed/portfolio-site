@@ -1,12 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
 import { Grid, Section } from '@design-system/index';
 import ProjectCard from '../components/ProjectCard.astro';
 import ProjectFilter from '../components/ProjectFilter.astro';
 import PageLayout from '../layouts/PageLayout.astro';
-import { areaLabels, sortProjects, usedAreas, type ProjectFilter as Filter } from '../lib/projects';
+import { areaLabels, usedAreas, type ProjectFilter as Filter } from '../lib/projects';
+import { getPublishedProjects } from '../lib/published-projects';
 
-const projects = sortProjects(await getCollection('projects'));
+const projects = await getPublishedProjects();
 const options: { value: Filter; label: string }[] = [
   { value: 'all', label: 'All' },
   ...usedAreas(projects).map((area) => ({ value: area, label: areaLabels[area] })),

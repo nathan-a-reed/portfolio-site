@@ -76,7 +76,7 @@ Hosting ([ADR 0005](docs/adr/0005-static-hosting-on-s3-and-cloudfront.md)): one 
 
 Import aliases: `@design-system/*`, `@components/*`, `@layouts/*`, `@content/*`.
 
-`SITE_ENV` (`development` default, `test`, `prod`; declared with `astro:env`) selects the deployment. `/styleguide` is built for every environment except `prod`, and `robots.txt` disallows crawling outside `prod`.
+`SITE_ENV` (`development` default, `test`, `prod`; declared with `astro:env`) selects the deployment. `/styleguide` is built for every environment except `prod`, `prod` leaves out projects with `status: planning` (`isPublished` in `src/lib/projects.ts`), and `robots.txt` disallows crawling outside `prod`.
 
 Every page uses `BaseLayout` (or a layout built on it), which sets the title, description, canonical URL, Open Graph tags, and `Person` JSON-LD ([ADR 0004](docs/adr/0004-sitemap-and-search-metadata.md)). The build may contain no inline scripts other than JSON-LD, no `<style>` elements, and no `style` attributes; `tests/e2e/static-output.spec.ts` enforces this.
 

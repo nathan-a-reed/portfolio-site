@@ -18,9 +18,9 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { site } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatPeriod } from '../lib/period';
-import { sortProjects } from '../lib/projects';
+import { getPublishedProjects } from '../lib/published-projects';
 
-const projects = sortProjects(await getCollection('projects'));
+const projects = await getPublishedProjects();
 const featured = projects.filter((project) => project.data.featured);
 const [leadProject, ...otherFeatured] = featured;
 const heroProject = projects.find((project) => project.data.featured && project.data.diagram);
