@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   CfnOutput,
@@ -19,6 +20,7 @@ import {
   HeadersFrameOption,
   HeadersReferrerPolicy,
   HttpVersion,
+  KeyValueStore,
   PriceClass,
   ResponseHeadersPolicy,
   SecurityPolicyProtocol,
@@ -134,12 +136,32 @@ export class WebStack extends Stack {
       enableAcceptEncodingBrotli: true,
     });
 
+    const viewerRequestSource = readFileSync(
+      join(new URL('.', import.meta.url).pathname, '../functions/viewer-request.js'),
+      'utf8',
+    );
+    let viewerRequestCode = FunctionCode.fromInline(viewerRequestSource);
+    let credentialStore: KeyValueStore | undefined;
+    if (environmentConfig.requireCredentials) {
+      // Holds only the credential hash, which the owner sets with scripts/set-test-credential.sh.
+      credentialStore = new KeyValueStore(this, 'CredentialStore', {
+        comment: 'Credential hash for HTTP basic authentication',
+      });
+      // The function checks credentials only when these are defined.
+      const prelude = [
+        "import crypto from 'crypto';",
+        "import cf from 'cloudfront';",
+        `const credentialStore = cf.kvs('${credentialStore.keyValueStoreId}');`,
+      ].join('\n');
+      viewerRequestCode = FunctionCode.fromInline(`${prelude}\n${viewerRequestSource}`);
+      new CfnOutput(this, 'CredentialStoreArn', { value: credentialStore.keyValueStoreArn });
+    }
+
     const viewerRequest = new CloudFrontFunction(this, 'ViewerRequest', {
-      comment: 'www redirect, trailing-slash redirect, and clean URLs',
+      comment: 'Basic authentication where required, redirects, and clean URLs',
       runtime: FunctionRuntime.JS_2_0,
-      code: FunctionCode.fromFile({
-        filePath: join(new URL('.', import.meta.url).pathname, '../functions/viewer-request.js'),
-      }),
+      code: viewerRequestCode,
+      ...(credentialStore ? { keyValueStore: credentialStore } : {}),
     });
 
     const origin = S3BucketOrigin.withOriginAccessControl(this.bucket);

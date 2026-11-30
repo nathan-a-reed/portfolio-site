@@ -46,6 +46,7 @@ docs/standards/     Synced from engineering-standards
 - **Search metadata comes from one component and the sitemap from `@astrojs/sitemap`** ([ADR 0004](docs/adr/0004-sitemap-and-search-metadata.md)). `robots.txt` disallows crawling everywhere except prod.
 - **Deploys go through GitHub Actions with OIDC** ([ADR 0006](docs/adr/0006-deploy-pipeline.md)): test on every merge, prod by manual dispatch from `main`, each followed by smoke tests and Lighthouse.
 - **Hosting is a private S3 bucket behind CloudFront** ([ADR 0005](docs/adr/0005-static-hosting-on-s3-and-cloudfront.md)), with a strict CSP, HSTS preload, clean URLs from a CloudFront Function, and immutable caching for fingerprinted assets.
+- **Test requires a username and password** ([ADR 0007](docs/adr/0007-test-site-access.md)): basic authentication in the CloudFront Function, checked against a hash in a CloudFront KeyValueStore that is set outside CDK.
 - **Color mode and palette are independent settings** ([ADR 0002](docs/adr/0002-theming-model.md)). Palettes are written once with `light-dark()`, and a saved choice is applied before first paint by a blocking external script, so the CSP needs no inline scripts.
 
 ## Adding content
@@ -108,6 +109,8 @@ The hosted zones and deployment roles come from [aws-foundation](https://github.
 | `Deploy prod` | Started manually from `main` | Builds with `SITE_ENV=prod`, deploys `PortfolioSite-Prod-*`, then runs smoke tests and Lighthouse against `https://nathanreed.dev` |
 
 Deploys authenticate through the OIDC deployment roles from `aws-foundation`; no AWS keys are stored in GitHub ([ADR 0006](docs/adr/0006-deploy-pipeline.md)). Each GitHub environment (`test`, `prod`) needs the variables `AWS_ACCOUNT_ID` and `AWS_DEPLOY_ROLE_ARN`, and `prod` must allow deployments only from `main`.
+
+The test site requires a username and password ([ADR 0007](docs/adr/0007-test-site-access.md)). To set or change them, run `scripts/set-test-credential.sh` with AWS credentials for the test account. It generates a random password and prints it once; save it in a password manager, and store the username and password as the `SITE_USERNAME` and `SITE_PASSWORD` secrets of the `test` GitHub environment, which the post-deploy checks sign in with. Until the credential is set, test denies every request.
 
 `cdk deploy` uploads the build and invalidates the distribution's cached HTML. Lighthouse fails the run if any page scores below 95 in any category on mobile; run it locally with `npm run lighthouse -- <url>`.
 

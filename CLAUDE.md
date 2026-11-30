@@ -49,8 +49,8 @@ Issue types: Epic, Story, Task, Bug, Subtask
 | `npm run lint` | ESLint |
 | `npm test` | Vitest unit tests |
 | `npm run test:e2e` | Playwright tests against the built site (run `npm run build` first); set `BASE_URL` to test a deployed site |
-| `npm run lighthouse -- <url>` | Lighthouse CI on every page; fails below 95 in any category |
-| `BASE_URL=<url> npx playwright test --grep @smoke` | Post-deploy smoke tests |
+| `npm run lighthouse -- <url>` | Lighthouse CI on every page; fails below 95 in any category; set `SITE_USERNAME` and `SITE_PASSWORD` for test |
+| `BASE_URL=<url> npx playwright test --grep @smoke` | Post-deploy smoke tests; set `SITE_USERNAME` and `SITE_PASSWORD` for test |
 | `cd infra && npm ci && npm test` | CDK assertion tests and cdk-nag |
 | `cd infra && npm run synth` | `cdk synth` of every stage with cdk-nag; needs `TEST_ACCOUNT_ID` or `PROD_ACCOUNT_ID` and a built `dist/` |
 | `npx playwright test --update-snapshots=all` | Regenerate styleguide reference screenshots after an intended visual change |
@@ -72,7 +72,7 @@ infra/              CDK app: bin/app.ts, lib/config.ts, lib/stages, lib/stacks, 
 
 Theming: `data-mode` and `data-palette` on `<html>`, palettes written with `light-dark()`, saved preference applied by the blocking `theme-init.js`. See `docs/adr/0002-theming-model.md`.
 
-Hosting ([ADR 0005](docs/adr/0005-static-hosting-on-s3-and-cloudfront.md)): one `PortfolioSite-<Stage>-Web` stack per environment with a private S3 bucket behind CloudFront. A CloudFront Function maps clean URLs to `.html` files and redirects `www` and trailing slashes. The CSP is defined in `infra/lib/stacks/web-stack.ts`; a new third-party script or style host must be added there.
+Hosting ([ADR 0005](docs/adr/0005-static-hosting-on-s3-and-cloudfront.md)): one `PortfolioSite-<Stage>-Web` stack per environment with a private S3 bucket behind CloudFront. A CloudFront Function maps clean URLs to `.html` files and redirects `www` and trailing slashes. The CSP is defined in `infra/lib/stacks/web-stack.ts`; a new third-party script or style host must be added there. Test requires HTTP basic credentials, checked by the same function against a hash in a CloudFront KeyValueStore ([ADR 0007](docs/adr/0007-test-site-access.md)).
 
 Import aliases: `@design-system/*`, `@components/*`, `@layouts/*`, `@content/*`.
 
@@ -111,7 +111,8 @@ Rules:
 
 ## Configuration and secrets
 
-None yet. Variables will be documented in `.env.example`. Never commit `.env`.
+- The `test` GitHub environment holds `SITE_USERNAME` and `SITE_PASSWORD`, the test site credentials used by the post-deploy checks. The matching hash is set with `scripts/set-test-credential.sh`, never through CDK.
+- No local variables yet. They will be documented in `.env.example`. Never commit `.env`.
 
 ## Pull requests
 

@@ -54,6 +54,8 @@ jobs:
     name: Verify test
     needs: deploy
     runs-on: ubuntu-latest
+    # The test environment holds the site credentials the checks sign in with.
+    environment: test
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -68,6 +70,11 @@ jobs:
         run: npx playwright test --grep @smoke
         env:
           BASE_URL: ${{ env.SITE_URL }}
+          SITE_USERNAME: ${{ secrets.SITE_USERNAME }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
       # Test is deliberately not crawlable, so that audit is left out of the SEO score.
       - name: Lighthouse
         run: scripts/lighthouse.sh "$SITE_URL" --collect.settings.skipAudits=is-crawlable
+        env:
+          SITE_USERNAME: ${{ secrets.SITE_USERNAME }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
