@@ -25,7 +25,9 @@ function redirect(location) {
   };
 }
 
-// Key in the CloudFront KeyValueStore that holds the hex SHA-256 of the base64 `user:password`.
+// Key in the CloudFront KeyValueStore that holds the hex SHA-256 of the base64 `user:secret`.
+// The secret is 256 random bits from scripts/set-test-credential.sh, so a fast hash is enough;
+// CloudFront Functions offer no slow password hash, and their compute limit rules out stretching.
 var credentialKey = 'credential-hash';
 
 function unauthorized() {

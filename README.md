@@ -110,7 +110,7 @@ The hosted zones and deployment roles come from [aws-foundation](https://github.
 
 Deploys authenticate through the OIDC deployment roles from `aws-foundation`; no AWS keys are stored in GitHub ([ADR 0006](docs/adr/0006-deploy-pipeline.md)). Each GitHub environment (`test`, `prod`) needs the variables `AWS_ACCOUNT_ID` and `AWS_DEPLOY_ROLE_ARN`, and `prod` must allow deployments only from `main`.
 
-The test site requires a username and password ([ADR 0007](docs/adr/0007-test-site-access.md)). To set or change them, run `scripts/set-test-credential.sh` with AWS credentials for the test account, then store the same values as the `SITE_USERNAME` and `SITE_PASSWORD` secrets of the `test` GitHub environment, which the post-deploy checks sign in with. Until the credential is set, test denies every request.
+The test site requires a username and password ([ADR 0007](docs/adr/0007-test-site-access.md)). To set or change them, run `scripts/set-test-credential.sh` with AWS credentials for the test account. It generates a random password and prints it once; save it in a password manager, and store the username and password as the `SITE_USERNAME` and `SITE_PASSWORD` secrets of the `test` GitHub environment, which the post-deploy checks sign in with. Until the credential is set, test denies every request.
 
 `cdk deploy` uploads the build and invalidates the distribution's cached HTML. Lighthouse fails the run if any page scores below 95 in any category on mobile; run it locally with `npm run lighthouse -- <url>`.
 

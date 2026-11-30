@@ -33,8 +33,8 @@ function request(uri: string, host = 'nathanreed.dev', querystring: Request['que
   return { request: { uri, headers: { host: { value: host } }, querystring } };
 }
 
-function basicToken(username: string, password: string): string {
-  return Buffer.from(`${username}:${password}`).toString('base64');
+function basicToken(username: string, secret: string): string {
+  return Buffer.from(`${username}:${secret}`).toString('base64');
 }
 
 function storeWith(entries: Record<string, string>): CredentialStore {
@@ -99,7 +99,7 @@ describe('viewer request function', () => {
 });
 
 describe('viewer request function with required credentials', () => {
-  const token = basicToken('owner', 'correct horse battery staple');
+  const token = basicToken('owner', 'n4C2f8Qx-7sVbT1kLmP0wZr9yEoJdHaU3iGcXe6Ytq5');
   const handler = withCredentials(storeWith({ 'credential-hash': hashOf(token) }));
 
   it('asks for basic credentials when the request has none', async () => {
@@ -109,7 +109,7 @@ describe('viewer request function with required credentials', () => {
     });
   });
 
-  it('rejects a wrong password', async () => {
+  it('rejects a wrong secret', async () => {
     const response = await handler(signedIn('/', basicToken('owner', 'wrong')));
     expect(response).toMatchObject({ statusCode: 401 });
   });
