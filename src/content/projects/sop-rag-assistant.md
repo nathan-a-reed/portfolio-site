@@ -7,8 +7,8 @@ role: Sole engineer, from agent design and prompts to the front end and back end
 users: Collectors, attorneys, and staff
 areas: [ai, cloud]
 stack: [Amazon Bedrock Agents, Bedrock Knowledge Bases, AWS AppSync, React, AWS serverless]
+order: 2
 featured: true
-order: 1
 diagram:
   caption: Solid borders are automated steps. The dashed border marks the human-in-the-loop path.
   rows:

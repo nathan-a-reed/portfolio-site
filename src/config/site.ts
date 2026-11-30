@@ -21,19 +21,18 @@ export interface SiteProfile {
 
 export const site: SiteProfile = {
   name: 'Nathan Reed',
-  jobTitle: 'Software Engineer',
-  headline:
-    'I build AI applications that answer from real documents, and the cloud systems that run them.',
+  jobTitle: 'Data Analyst and Systems Support',
+  headline: 'I build cloud software on AWS, from the infrastructure up.',
   intro:
-    'At Lotane & Associates I design and ship retrieval-augmented agents, serverless APIs, and the infrastructure, identity, and CI/CD behind them.',
+    'At Lotane & Associates I design and ship serverless applications, APIs, and integrations on AWS, along with the identity, CI/CD, and AI assistants built on them.',
   description:
-    'Nathan Reed is a software engineer who builds retrieval-augmented AI applications, serverless APIs, and the AWS infrastructure behind them.',
+    'Nathan Reed builds serverless applications, APIs, and integrations on AWS, along with the identity, CI/CD, and AI assistants built on them.',
   email: 'nathan@nathanreed.dev',
   location: 'Rockledge, FL',
-  // GitHub and LinkedIn profile URLs are added when ready; links render only when set.
-  links: {},
+  // The GitHub profile URL is added when ready; links render only when set.
+  links: { linkedin: 'https://www.linkedin.com/in/nathan-a-reed/' },
   aboutTeaser:
-    'I work across the stack: agents and prompts, React front ends, Python services, and the AWS accounts, identity, and pipelines underneath. I studied business analytics and information systems with a concentration in cyber security at the University of South Florida.',
+    'I work across the stack: the AWS accounts, identity, and pipelines underneath, Python services and React front ends, and the agents and prompts on top. I studied business analytics and information systems with a concentration in cyber security at the University of South Florida.',
   education: {
     degree: 'B.S. in Business Analytics and Information Systems',
     concentration: 'Cyber Security',
@@ -47,16 +46,6 @@ export const site: SiteProfile = {
   ],
   capabilities: [
     {
-      title: 'AI and retrieval',
-      items: [
-        'Amazon Bedrock Agents',
-        'Bedrock Knowledge Bases',
-        'Prompt and agent tool design',
-        'Side-by-side model testing',
-        'Token and cost auditing',
-      ],
-    },
-    {
       title: 'Cloud and infrastructure',
       items: [
         'AWS CDK (TypeScript)',
@@ -65,16 +54,6 @@ export const site: SiteProfile = {
         'AppSync',
         'DynamoDB and S3',
         'GitHub Actions',
-      ],
-    },
-    {
-      title: 'Identity and security',
-      items: [
-        'Cognito and Entra ID OAuth 2',
-        'Least-privilege IAM',
-        'KMS',
-        'Logging, retention, and redaction policies',
-        'HIPAA security guidelines',
       ],
     },
     {
@@ -87,6 +66,26 @@ export const site: SiteProfile = {
         'SQL',
         'REST and WebSocket APIs',
         'Power BI, Grafana, SSRS',
+      ],
+    },
+    {
+      title: 'AI and retrieval',
+      items: [
+        'Amazon Bedrock Agents',
+        'Bedrock Knowledge Bases',
+        'Prompt and agent tool design',
+        'Side-by-side model testing',
+        'Token and cost auditing',
+      ],
+    },
+    {
+      title: 'Identity and security',
+      items: [
+        'Cognito and Entra ID OAuth 2',
+        'Least-privilege IAM',
+        'KMS',
+        'Logging, retention, and redaction policies',
+        'HIPAA security guidelines',
       ],
     },
   ],

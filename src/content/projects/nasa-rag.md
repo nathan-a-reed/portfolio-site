@@ -6,8 +6,7 @@ status: planning
 areas: [ai]
 stack: [Amazon Bedrock, Python, TypeScript, React, AWS CDK]
 repo: https://github.com/nathan-a-reed/nasa-rag
-featured: true
-order: 4
+order: 6
 ---
 
 ## The idea

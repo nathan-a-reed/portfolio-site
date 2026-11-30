@@ -36,7 +36,7 @@ test.describe('site chrome', () => {
       .getByRole('navigation', { name: 'Primary' })
       .getByRole('link', { name: 'Contact' })
       .click();
-    await expect(page.getByRole('heading', { name: /Hiring for AI/ })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: 'Get in touch' })).toBeInViewport();
     await expect(page.getByRole('link', { name: 'nathan@nathanreed.dev' })).toHaveAttribute(
       'href',
       'mailto:nathan@nathanreed.dev',
