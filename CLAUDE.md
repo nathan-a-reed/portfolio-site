@@ -72,7 +72,7 @@ infra/              CDK app: bin/app.ts, lib/config.ts, lib/stages, lib/stacks, 
 
 Theming: `data-mode` and `data-palette` on `<html>`, palettes written with `light-dark()`, saved preference applied by the blocking `theme-init.js`. See `docs/adr/0002-theming-model.md`.
 
-Hosting ([ADR 0005](docs/adr/0005-static-hosting-on-s3-and-cloudfront.md)): one `PortfolioSite-<Stage>-Web` stack per environment with a private S3 bucket behind CloudFront. A CloudFront Function maps clean URLs to `.html` files and redirects `www` and trailing slashes. The CSP is defined in `infra/lib/stacks/web-stack.ts`; a new third-party script or style host must be added there. Test requires HTTP basic credentials, checked by the same function against a hash in a CloudFront KeyValueStore ([ADR 0007](docs/adr/0007-test-site-access.md)).
+Hosting ([ADR 0005](docs/adr/0005-static-hosting-on-s3-and-cloudfront.md)): one `PortfolioSite-<Stage>-Web` stack per environment with a private S3 bucket behind CloudFront. A CloudFront Function maps clean URLs to `.html` files and redirects `www` and trailing slashes. The CSP is defined in `infra/lib/stacks/web-stack.ts`; a new third-party script or style host must be added there. Test embeds the chat widget from `chat-widget` (`src/config/chat-widget.ts`); its origin is set per environment as `chatWidgetOrigin` in `infra/lib/config.ts`, which adds it to the CSP's `script-src` and `frame-src` and delegates the microphone to it. Test requires HTTP basic credentials, checked by the same function against a hash in a CloudFront KeyValueStore ([ADR 0007](docs/adr/0007-test-site-access.md)).
 
 Import aliases: `@design-system/*`, `@components/*`, `@layouts/*`, `@content/*`.
 

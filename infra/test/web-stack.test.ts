@@ -86,6 +86,25 @@ describe('web stack', () => {
     );
   });
 
+  it('allows the chat widget script, frame, and microphone in test only', () => {
+    const widget = 'https://chat.test.nathanreed.dev';
+    const csp = (template: Template) =>
+      headersConfig(template).SecurityHeadersConfig.ContentSecurityPolicy.ContentSecurityPolicy;
+    const permissions = (template: Template) =>
+      headersConfig(template).CustomHeadersConfig.Items.find(
+        (item) => item.Header === 'Permissions-Policy',
+      )?.Value;
+
+    expect(csp(test)).toContain(`script-src 'self' ${widget};`);
+    expect(csp(test)).toContain(`frame-src 'self' ${widget};`);
+    expect(permissions(test)).toContain(`microphone=("${widget}")`);
+
+    expect(csp(prod)).toContain("script-src 'self';");
+    expect(csp(prod)).not.toContain('frame-src');
+    expect(csp(prod)).not.toContain(widget);
+    expect(permissions(prod)).toContain('microphone=()');
+  });
+
   it('marks test as noindex and leaves prod indexable', () => {
     const headerNames = (template: Template) =>
       headersConfig(template).CustomHeadersConfig.Items.map((item) => item.Header);
