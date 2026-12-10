@@ -97,7 +97,7 @@ describe('web stack', () => {
 
     expect(csp(test)).toContain(`script-src 'self' ${widget};`);
     expect(csp(test)).toContain(`frame-src 'self' ${widget};`);
-    expect(permissions(test)).toContain(`microphone=("${widget}")`);
+    expect(permissions(test)).toContain(`microphone=(self "${widget}")`);
 
     expect(csp(prod)).toContain("script-src 'self';");
     expect(csp(prod)).not.toContain('frame-src');

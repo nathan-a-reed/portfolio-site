@@ -72,9 +72,13 @@ export function contentSecurityPolicy(chatWidgetOrigin?: string): string {
   ].join('; ');
 }
 
-/** Permissions-Policy for the site. Voice input in a chat widget's frame needs the microphone. */
+/**
+ * Permissions-Policy for the site. Voice input in a chat widget's frame needs the microphone.
+ * A browser delegates a feature to a frame only if the embedding page has it too, so `self`
+ * is listed alongside the widget's origin.
+ */
 export function permissionsPolicy(chatWidgetOrigin?: string): string {
-  const microphone = chatWidgetOrigin ? `microphone=("${chatWidgetOrigin}")` : 'microphone=()';
+  const microphone = chatWidgetOrigin ? `microphone=(self "${chatWidgetOrigin}")` : 'microphone=()';
   return `camera=(), ${microphone}, geolocation=(), payment=(), usb=(), interest-cohort=()`;
 }
 
