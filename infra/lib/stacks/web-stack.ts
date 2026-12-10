@@ -51,24 +51,32 @@ export interface WebStackProps extends StackProps {
 /**
  * Content-Security-Policy for the static site. The build emits every script and
  * style as a file, so nothing inline is allowed. JSON-LD data blocks are not
- * executed and are unaffected.
+ * executed and are unaffected. An embedded chat widget adds its origin as a
+ * script and frame source.
  */
-export const contentSecurityPolicy = [
-  "default-src 'self'",
-  "script-src 'self'",
-  "style-src 'self'",
-  "img-src 'self'",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-  'upgrade-insecure-requests',
-].join('; ');
+export function contentSecurityPolicy(chatWidgetOrigin?: string): string {
+  const widget = chatWidgetOrigin ? ` ${chatWidgetOrigin}` : '';
+  return [
+    "default-src 'self'",
+    `script-src 'self'${widget}`,
+    "style-src 'self'",
+    "img-src 'self'",
+    "font-src 'self'",
+    "connect-src 'self'",
+    ...(chatWidgetOrigin ? [`frame-src 'self' ${chatWidgetOrigin}`] : []),
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    'upgrade-insecure-requests',
+  ].join('; ');
+}
 
-export const permissionsPolicy =
-  'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()';
+/** Permissions-Policy for the site. Voice input in a chat widget's frame needs the microphone. */
+export function permissionsPolicy(chatWidgetOrigin?: string): string {
+  const microphone = chatWidgetOrigin ? `microphone=("${chatWidgetOrigin}")` : 'microphone=()';
+  return `camera=(), ${microphone}, geolocation=(), payment=(), usb=(), interest-cohort=()`;
+}
 
 /** The site bucket, its CloudFront distribution, certificate, DNS records, and content. */
 export class WebStack extends Stack {
@@ -102,7 +110,10 @@ export class WebStack extends Stack {
     const headers = new ResponseHeadersPolicy(this, 'SecurityHeaders', {
       comment: 'Security headers for the portfolio site',
       securityHeadersBehavior: {
-        contentSecurityPolicy: { contentSecurityPolicy, override: true },
+        contentSecurityPolicy: {
+          contentSecurityPolicy: contentSecurityPolicy(environmentConfig.chatWidgetOrigin),
+          override: true,
+        },
         strictTransportSecurity: {
           accessControlMaxAge: Duration.days(730),
           includeSubdomains: true,
@@ -118,7 +129,11 @@ export class WebStack extends Stack {
       },
       customHeadersBehavior: {
         customHeaders: [
-          { header: 'Permissions-Policy', value: permissionsPolicy, override: true },
+          {
+            header: 'Permissions-Policy',
+            value: permissionsPolicy(environmentConfig.chatWidgetOrigin),
+            override: true,
+          },
           ...(environmentConfig.noindex
             ? [{ header: 'X-Robots-Tag', value: 'noindex', override: true }]
             : []),

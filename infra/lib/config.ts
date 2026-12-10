@@ -16,6 +16,11 @@ export interface EnvironmentConfig {
    * appears in source or templates.
    */
   readonly requireCredentials: boolean;
+  /**
+   * Origin of the chat widget the site embeds. The CSP allows its loader script
+   * and frame, and the Permissions-Policy delegates the microphone to it.
+   */
+  readonly chatWidgetOrigin?: string;
 }
 
 /** Foundation SSM parameters that describe the account's hosted zone. */
@@ -93,7 +98,13 @@ export function loadConfig(variables: Variables): PortfolioSiteConfig {
     region: 'us-east-1',
     accounts,
     environments: {
-      test: { retainBucket: false, noindex: true, redirectWww: false, requireCredentials: true },
+      test: {
+        retainBucket: false,
+        noindex: true,
+        redirectWww: false,
+        requireCredentials: true,
+        chatWidgetOrigin: 'https://chat.test.nathanreed.dev',
+      },
       prod: { retainBucket: true, noindex: false, redirectWww: true, requireCredentials: false },
     },
     zoneParameters: {
